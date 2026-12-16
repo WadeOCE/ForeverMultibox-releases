@@ -49,7 +49,7 @@ A few small chores can happen by themselves, like accepting your own characters'
 
 ## Help
 
-Questions and bug reports: **https://discord.gg/H9UbNMsKCD**
+Questions and bug reports: **https://discord.gg/R5DmqJFu5a**
 
 In the game, `/fmb bug` makes a short report you can paste there.
 
