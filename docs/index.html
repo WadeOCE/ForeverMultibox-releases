@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Multibox: free multibox add-on for WoW Forever</title>
+<meta name="description" content="Free, fan-made add-on for multiboxing in WoW Forever. Play 2 to 5 of your own characters: one key press = one action in one window, no broadcasting.">
+<meta name="robots" content="noindex">
+<style>
+:root{--black:#14100D;--stone:#261F19;--ash:#1E1813;--gold:#E2BA5C;--pale:#FFE2A0;--deep:#8C6A2E;--ember:#FF6A1A;--red:#9C1E14;--parch:#E8DCC0;--dim:#9E927A;--faint:#80755F;--good:#8CC878}
+*{box-sizing:border-box}
+html{background:var(--black);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--parch);font:17px/1.6 "Segoe UI",Arial,sans-serif;background:var(--black)}
+img{max-width:100%;height:auto}
+a{color:var(--pale)}
+a:hover{color:var(--gold)}
+header{background:var(--stone);border-bottom:1px solid var(--deep)}
+.bar{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:48px;height:48px}
+.brand span{font:bold 20px "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--parch);text-decoration:none;font-size:15px}
+nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+main{max-width:960px;margin:0 auto;padding:28px 20px 40px;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--gold);line-height:1.25}
+h1{font-size:38px;margin:.3em 0 .4em}
+h2{font-size:26px;margin-top:1.6em;border-bottom:1px solid var(--deep);padding-bottom:4px}
+h3{font-size:20px;color:var(--pale)}
+.lead{font-size:20px}
+.card{background:var(--ash);border:1px solid var(--deep);border-radius:6px;padding:16px 20px;margin:16px 0}
+.card h3{margin-top:0}
+.rule{border-left:4px solid var(--red);background:var(--stone);padding:12px 18px;margin:16px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:4px;background:var(--red);color:var(--pale);text-decoration:none;font-weight:600;border:1px solid var(--gold)}
+.btn.alt{background:var(--stone)}
+.btn:hover{background:#74140E;color:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--gold);background:var(--stone);color:var(--parch)}
+blockquote cite{display:block;margin-top:6px;font-size:14px;color:var(--dim);font-style:normal}
+.src{overflow-wrap:anywhere;word-break:break-word}
+code,kbd{font-family:Consolas,monospace;background:var(--stone);color:var(--pale);padding:1px 5px;border-radius:3px;font-size:.92em;overflow-wrap:anywhere;word-break:break-word}
+.soon{display:inline-block;font-size:13px;line-height:1.4;padding:0 6px;border:1px solid var(--ember);color:var(--ember);border-radius:3px;vertical-align:middle;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--deep);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--stone);color:var(--gold)}
+.dim{color:var(--dim)}
+footer{border-top:1px solid var(--deep);background:var(--stone);color:var(--dim);font-size:14px}
+footer .bar{display:block}
+footer p{margin:6px 0}
+@media (max-width:480px){body{font-size:16px}h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}.lead{font-size:18px}main{padding:20px 16px 32px}.bar{padding:10px 16px;gap:10px}nav{margin-left:0;gap:6px 14px}.card{padding:12px 14px}th,td{padding:6px 7px}.btn{flex:1 1 100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html"><img src="assets/crest-128.png" alt="Forever Multibox crest" width="48" height="48"><span>Forever Multibox</span></a>
+<nav>
+<a href="index.html" aria-current="page">Home</a>
+<a href="guide.html">How to multibox</a>
+<a href="allowed.html">Is it allowed?</a>
+<a href="faq.html">FAQ</a>
+<a href="press.html">Press kit</a>
+</nav>
+</div></header>
+<main>
+<h1>One player, whole team.</h1>
+<p class="lead">Forever Multibox is a free, fan-made add-on for multiboxing in WoW Forever. Play a team of 2 to 5 of your own characters, one key press at a time.</p>
+<p class="dim">Public beta: version 1.82-beta. It works and is used daily, but expect rough edges. Parts marked <span class="soon">Coming in 1.83</span> are not released yet.</p>
+
+<div class="card"><strong>Before you download: in 1.82-beta you need the Windows launcher to make a team.</strong> Get the add-on + launcher from GitHub releases. The add-on alone (CurseForge or Wago) can't make a team yet; <span class="soon">Coming in 1.83</span> it can.</div>
+
+<div class="btns">
+<a class="btn" href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">Add-on + Windows launcher (GitHub releases)</a>
+<a class="btn alt" href="https://www.curseforge.com/wow/addons/forever-multibox">Add-on only on CurseForge</a>
+<a class="btn alt" href="https://addons.wago.io/addons/forever-multibox">Add-on only on Wago</a>
+</div>
+
+<div class="rule"><strong>One key press = one action in one game window. No broadcasting.</strong> Your keys and clicks are never copied to other windows. Fighting, moving, casting and targeting are always your own key press: stop pressing keys and your characters stop. <a href="allowed.html">Is multiboxing allowed?</a></div>
+
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Sets up your team</h3><p>Bars, team keys, macros, follow and invites on every character. Your bars change only after you answer the bar question, and <code>/fmb bars restore</code> puts your old ones back.</p></div>
+<div class="card"><h3>Check your team keys</h3><p>On a new follower, try <kbd>1</kbd> for attack, <kbd>4</kbd> for loot, <kbd>5</kbd> for follow and <kbd>Alt+3</kbd> for food or drink. Check the buttons first. A Bartender4 leader can have its own spells here. With <strong>Keep my bars</strong>, team buttons can move or be missing. The Keys page can show defaults for missing buttons.</p></div>
+<div class="card"><h3>The hub</h3><p>Type <code>/fmb</code>: a Start here checklist, your team, your team keys, gear your teammates can use, and settings.</p></div>
+<div class="card"><h3>The Windows launcher</h3><p>Opens and arranges your game windows, and brings up the next window when you press its Next window key. It isn't code-signed yet. In 1.82-beta you need it to create a team.</p></div>
+<div class="card"><h3>Strict mode</h3><p>One switch that turns off every helper that acts without a key press. In 1.82-beta it is off until you switch it on (or pick Hands-on in the setup). <span class="soon">Coming in 1.83</span> it is on for a new install.</p></div>
+<div class="card"><h3>No launcher needed <span class="soon">Coming in 1.83</span></h3><p>Make your team in the game with <code>/fmb maketeam</code>, and play with the add-on alone. Duos get an offer to give the follower the leader's bar layout.</p></div>
+</div>
+
+<h2>Start today (1.82-beta)</h2>
+<ol>
+<li>Download <code>ForeverMultibox-v&lt;version&gt;.zip</code> from <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">GitHub releases</a> (under Assets). It includes the add-on and the launcher.</li>
+<li>Close the game, and extract the ZIP into your WoW Forever folder, <code>_forever_</code>.</li>
+<li>Run <code>_forever_\Interface\AddOns\ForeverMultibox\App\Forever Multibox.exe</code> and follow the setup: your team, window layout, helpers and Next window key. Choose your team's characters and finish the setup, so the team is saved before your first login.</li>
+<li>Press <strong>Start my team</strong>, log in one WoW account per window, and answer the bar question on each character.</li>
+<li>Check everyone is in the group. If Strict mode is on, or no invite arrives, type <code>/fmb invite</code> in the leader's window and accept the invite by hand in each follower's window.</li>
+<li>On each follower, use its actual <strong>Follow</strong> button (press the key on it, or click it). For a fight, use the actual attack key in each window in turn (on a new setup usually <kbd>1</kbd>), and watch your team fight. Check the buttons on each character: the Keys page can show defaults if a team button is missing. If you skipped setup, <code>/fmb bars choose</code> reopens it.</li>
+</ol>
+<p>Only want the add-on? Install it from CurseForge or Wago with your add-on manager. In 1.82-beta the add-on alone can't create a team yet; <span class="soon">Coming in 1.83</span> it can.</p>
+<p>The full walkthrough is in <a href="guide.html">How to multibox in WoW Forever</a>. Questions? See the <a href="faq.html">FAQ</a> or ask in our <a href="https://discord.gg/H9UbNMsKCD">Discord</a>.</p>
+
+<h2>Free, with no catch</h2>
+<p>No paid version, nothing locked, no ads, no tracking. The add-on and the launcher never send anything about your play to us.</p>
+</main>
+<footer><div class="bar">
+<p><strong>Fan-made. Not affiliated with Blizzard Entertainment.</strong> Free.</p>
+<p>Forever Multibox is not made by, endorsed by or affiliated with Blizzard Entertainment. Read Blizzard's rules on multiboxing yourself; you use it at your own risk.</p>
+<p>Help and bug reports: <a href="https://discord.gg/H9UbNMsKCD">Discord</a><br>Add-on with the Windows launcher (needed to make a team in 1.82-beta): <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">GitHub releases</a><br>Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> · <a href="https://addons.wago.io/addons/forever-multibox">Wago</a></p>
+<p>This site has no trackers, no cookies and no analytics.</p>
+</div></footer>
+</body>
+</html>
