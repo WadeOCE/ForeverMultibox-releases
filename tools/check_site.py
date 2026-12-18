@@ -68,6 +68,7 @@ for name, p in pages.items():
         if u.scheme in ("http", "https", "mailto"): continue
         if url == "" : errors.append(f"{name}: empty link on <{tag}>"); continue
         target = unquote(u.path) or name
+        if target in (".", "./") or target.endswith("/"): target = target.rstrip("./") + "/index.html" if target.rstrip("./") else "index.html"
         if not (ROOT / target).exists(): errors.append(f"{name}: missing file {target}"); continue
         if u.fragment:
             tp = pages.get(target)
@@ -84,11 +85,14 @@ for css in ROOT.rglob("*.css"):
         else: refs.append(t)
     css_refs[css.resolve()] = refs
 
-# sizes: each asset under 300 KB; the home page (HTML + everything local it can load, every srcset
-# size counted) under 2.5 MB
+# sizes: each asset under 300 KB (a muted gameplay loop, .mp4/.webm, under 1.6 MB); the home page
+# (HTML + everything local it can load, every srcset size counted, videos apart) under 2.5 MB
+VIDEO = (".mp4", ".webm")
 for f in (ROOT / "assets").rglob("*"):
-    if f.is_file() and f.stat().st_size > 300 * 1024:
-        errors.append(f"{f.relative_to(ROOT)}: {f.stat().st_size // 1024} KB, over the 300 KB limit")
+    lim = 1600 if f.suffix in VIDEO else 300
+    if f.is_file() and f.stat().st_size > lim * 1024:
+        errors.append(f"{f.relative_to(ROOT)}: {f.stat().st_size // 1024} KB, over the {lim} KB limit")
+videos_kb = 0
 home = pages.get("index.html")
 if home:
     files = {(ROOT / "index.html").resolve()}
@@ -97,6 +101,7 @@ if home:
         if u.scheme or not u.path or u.path.endswith(".html"): continue
         t = (ROOT / unquote(u.path)).resolve()
         if t.exists():
+            if t.suffix in VIDEO: videos_kb += t.stat().st_size // 1024; continue
             files.add(t)
             files.update(css_refs.get(t, []))
     if (ROOT / "videos.json").exists(): files.add((ROOT / "videos.json").resolve())
@@ -137,5 +142,5 @@ if faq.exists():
     if tmp.read_text(encoding="utf-8") != faq.read_text(encoding="utf-8"):
         errors.append("faq.html: FAQ JSON-LD is out of date; run py tools/faq_jsonld.py docs/faq.html")
 
-print("\n".join(errors) if errors else f"OK: {len(pages)} pages, links, anchors, JSON and JSON-LD checked; home page {home_kb} KB from this site (every image size counted)")
+print("\n".join(errors) if errors else f"OK: {len(pages)} pages, links, anchors, JSON and JSON-LD checked; home page {home_kb} KB from this site (every image size counted) + {videos_kb} KB of loop video (plays only on screen)")
 sys.exit(1 if errors else 0)

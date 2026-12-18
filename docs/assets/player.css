@@ -1,0 +1,46 @@
+/* Forever Multibox in-page video player (pairs with player.js; same file in each folder).
+   Each design sets the --fmbp-* properties in its own stylesheet to match its look. */
+.fmbp{
+  --_pad:var(--fmbp-pad,16px);
+  --_bar:var(--fmbp-bar,48px);
+  --_hv:calc(100vh - 2 * var(--_pad) - var(--_bar) - 10px);
+  position:fixed;inset:0;z-index:2147483000;
+  display:grid;place-items:center;padding:var(--_pad);
+  font-family:var(--fmbp-font,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif);
+  color:var(--fmbp-text,#efe6d2);
+}
+@supports (height:100dvh){.fmbp{--_hv:calc(100dvh - 2 * var(--_pad) - var(--_bar) - 10px)}}
+@media (min-width:768px){.fmbp{--_pad:var(--fmbp-pad-wide,28px)}}
+.fmbp[hidden]{display:none}
+.fmbp-back{position:absolute;inset:0;background:var(--fmbp-backdrop,rgba(6,4,3,.88));
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);cursor:zoom-out}
+.fmbp-trap{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.fmbp-dlg{position:relative;display:flex;flex-direction:column;gap:10px;
+  width:min(var(--fmbp-max,1120px), calc(100vw - 2 * var(--_pad)), calc(var(--_hv) * 16 / 9));
+  animation:fmbp-in .22s ease-out}
+.fmbp.is-short .fmbp-dlg{width:min(var(--fmbp-max-short,520px), calc(100vw - 2 * var(--_pad)), calc(var(--_hv) * 9 / 16))}
+.fmbp-bar{display:flex;align-items:center;gap:10px;min-height:var(--_bar);min-width:0}
+.fmbp-title{flex:1 1 auto;min-width:0;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font-family:var(--fmbp-title-font,inherit);font-size:var(--fmbp-title-size,16px);font-weight:var(--fmbp-title-weight,600);
+  color:var(--fmbp-title-color,inherit)}
+.fmbp-yt{flex:0 0 auto;font-size:13.5px;line-height:1;color:var(--fmbp-accent,#e2ba5c);text-decoration:none;
+  padding:9px 12px;border:1px solid var(--fmbp-line,rgba(226,186,92,.4));border-radius:var(--fmbp-btn-radius,999px);white-space:nowrap}
+.fmbp-yt:hover{background:var(--fmbp-hover,rgba(226,186,92,.12))}
+.fmbp-x{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;padding:0;cursor:pointer;
+  color:var(--fmbp-text,#efe6d2);background:var(--fmbp-btn-bg,rgba(255,255,255,.06));
+  border:1px solid var(--fmbp-line,rgba(226,186,92,.4));border-radius:var(--fmbp-btn-radius,999px)}
+.fmbp-x:hover{background:var(--fmbp-hover,rgba(226,186,92,.12));color:var(--fmbp-accent,#e2ba5c)}
+.fmbp-yt:focus-visible,.fmbp-x:focus-visible{outline:2px solid var(--fmbp-accent,#e2ba5c);outline-offset:2px}
+.fmbp-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;
+  border:var(--fmbp-border,1px solid rgba(226,186,92,.4));border-radius:var(--fmbp-radius,10px);
+  box-shadow:var(--fmbp-shadow,0 30px 80px rgba(0,0,0,.6))}
+.fmbp.is-short .fmbp-frame{aspect-ratio:9/16}
+.fmbp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@supports not (aspect-ratio:1/1){
+  .fmbp-frame{height:0;padding-top:56.25%}
+  .fmbp.is-short .fmbp-frame{padding-top:177.78%}
+}
+@media (max-width:420px){.fmbp-yt{padding:9px 10px;font-size:12.5px}.fmbp-title{font-size:14px}}
+html.fmbp-lock,html.fmbp-lock body{overflow:hidden}
+@keyframes fmbp-in{from{transform:translateY(10px) scale(.985)}to{transform:none}} /* transform only: never left invisible if frames stall */
+@media (prefers-reduced-motion:reduce){.fmbp-dlg{animation:none}}

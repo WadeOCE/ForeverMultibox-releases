@@ -1,7 +1,7 @@
 # Updating the website
 
-The site is the files in `docs/`, served by GitHub Pages at
-https://wadeoce.github.io/ForeverMultibox-releases/ . It is the main landing page: link YouTube, Discord,
+The site is the files in `docs/`, served by GitHub Pages at https://forevermultibox.com/ (`docs/CNAME`;
+the old https://wadeoce.github.io/ForeverMultibox-releases/ address redirects there). It is the main landing page: link YouTube, Discord,
 CurseForge, Wago and other profiles here.
 
 After any change, run the checker from the repo folder:
@@ -13,33 +13,27 @@ py tools/check_site.py docs
 It checks every local link and `#anchor`, that each page is well-formed, that `videos.json` and every
 JSON-LD block parse, and that the FAQ's JSON-LD matches the visible questions and answers.
 
-It also fails if any file in `docs/assets` is over 300 KB, or if everything the home page can load from
-the site (all image sizes counted) is over 2.5 MB.
+It also fails if any file in `docs/assets` is over 300 KB (a muted `.mp4`/`.webm` gameplay loop: 1.6 MB),
+or if everything the home page can load from the site (all image sizes counted, the loop apart) is over 2.5 MB.
 
-## Pictures and painted backgrounds
+## Pictures, footage and motion (design E, the slideshow hero, 19 Dec 2026)
 
-Everything in `docs/assets/art` and `docs/assets/img` is made by one script from the sources on the owner's
-PC (paintings, brand crest, gameplay clips):
-
-```
-py tools/make_images.py
-```
-
-- The four painted backgrounds are fixed "slots": `art/bg-ridge.webp` (top of every page), `bg-forge`
-  (the "One player. Five windows." story), `bg-road` ("What it does") and `bg-tavern` ("Start today"), each with an
-  `-800` phone size. To change a painting, replace the PNG in the source folder named at the top of the
-  script and run it again: no page needs editing. If a painting is missing the script builds the slot from
-  a blurred gameplay still instead.
-- `art/og.jpg` is the share picture (1200 x 630) used by every page.
+- `assets/img/ridge|forge|road|tavern-1080/1920.webp`: Sol's paintings (hero slides, the "Is it allowed?" and
+  "Start today" bands, and the top of each inner page). `assets/img/five-windows*.webp`, `leader-window.webp`,
+  `follower-*.webp`: our five-druid team. `assets/img/v/<video id>.webp`: sharp posters for the picked videos.
+- `assets/footage/`: the best stills from every recording day (picked from `design-explore2/_footage/`, see
+  its FOOTAGE.md for sources, crops and alt text), plus one muted loop (`loop-four-windows-gryphons`).
+  Copy only files the pages use.
+- `assets/art/og.jpg` is the share picture (1200 x 630) used by every page.
+- `tools/make_images.py` still writes the old `art/bg-*` slots; the pages no longer use them.
 - Gameplay stills: only our own team. No login screen or account email, no chat lines with other players'
   names (crop them out), no Blizzard logos, and never clip 12 (another player's nameplate).
-- The home page motion (hero tilt, the short pinned story on desktop / lit-up step cards on phones, embers)
-  is in `assets/home.js`; reveals and the top bar in
-  `assets/site.js`. When a mouse-wheel or touch scroll on the home page stops a little short of the next
-  section start (or the next story step on desktop), `home.js` glides forward to it, only in the
-  direction you scrolled and never back. Do not use CSS scroll-snap here: Chrome's "proximity" snap
-  pulled small scrolls back to the section start. Nothing scrolls by itself. With "reduce motion" switched on, or without JavaScript, every page is a plain page
-  with the same text in the same order.
+- Motion: the hero slideshow (`assets/home.js`) advances by itself, pauses on hover/focus/off-screen, and
+  never auto-advances with "reduce motion". The one gameplay loop shows its poster first, loads and plays
+  only while on screen, and never starts by itself with "reduce motion" or Save-Data. Scrolling is plain
+  native scrolling everywhere: no snap, no glide, no pinning.
+- The top strip on every page ("Actively maintained. Version ... What's new · Report a bug") must show the
+  same version and date as the home page's download line.
 
 ## Add a new video (one line)
 
@@ -55,32 +49,31 @@ Open `docs/videos.json` and add one line at the **top** of the `videos` list (ne
   "the follower" instead).
 - Leave out any video that shows a real name, a guild name, or a 1.82 launcher pressing Enter World.
 
-The home page shows the first 9 (change `data-count="9"` in `index.html` to show more). Pictures load as
-small images from `img.youtube.com` and link to youtube.com, so the page stays light.
+The home page shows the newest long video plus the Shorts listed in `data-picks` on `#videos` in
+`index.html` (`data-count` = how many Shorts). A tile plays in the page (youtube-nocookie player, `player.js`).
+Videos with a poster in `assets/img/v/` use it; others load their picture from `img.youtube.com`.
 
 ## Add Instagram (when the handle is known)
 
 The slot is ready but hidden. Search for `INSTAGRAM SLOT`:
 
-- `docs/index.html`, the Follow row: replace the whole comment with
-  `<a class="btn alt" href="https://www.instagram.com/HANDLE/">Instagram</a>`
-- each page footer (`index`, `guide`, `allowed`, `faq`, `press`): replace `<!-- INSTAGRAM SLOT -->` with
-  ` · <a href="https://www.instagram.com/HANDLE/">Instagram</a>`
+- each page footer (`index`, `guide`, `allowed`, `faq`, `press`), Follow column: replace `<!-- INSTAGRAM SLOT -->` with
+  `<a href="https://www.instagram.com/HANDLE/">Instagram</a>`
 - optionally add `"https://www.instagram.com/HANDLE/"` to `sameAs` in the JSON-LD of `docs/index.html`.
 
 Not on the site yet (not approved): Ko-fi, TikTok.
 
 ## New add-on version
 
-1. `index.html`: the version line, the Download button text, and `softwareVersion` / `dateModified` in the
-   JSON-LD.
+1. `index.html`: both version lines, both Download button texts, and `softwareVersion` / `dateModified` in the
+   JSON-LD. Every page: the version and date in the top strip.
 2. `faq.html`, `guide.html` (the "Written for" line) and `press.html` (Current version).
 3. Check every claim against the add-on's README and CHANGELOG. Never say Blizzard approved it. Keep
    "one key press = one action in one window, no broadcasting".
 4. If you change any FAQ question or answer, rebuild its JSON-LD: `py tools/faq_jsonld.py docs/faq.html`.
 5. Update `<lastmod>` in `docs/sitemap.xml` for the pages you changed. Run the checker.
 
-## Moving to forevermultibox.com (prepared, not applied)
+## Moving to forevermultibox.com (done 19 Dec 2026: `docs/CNAME`, canonicals, sitemap and robots point there)
 
 Buying the domain is the owner's step. Do these in order; the site keeps working on the github.io address the
 whole time, and GitHub redirects the old address to the new one once the domain is live.

@@ -2,16 +2,15 @@
 # Usage: py tools/make_images.py   (run from the repo folder; safe to run again, it overwrites)
 #
 # Sources (on the owner's PC, not in this repo):
-#   ART    the painted backgrounds + share picture (bg-ridge/forge/road/tavern slots, og.jpg)
+#   ART    the share picture (og.jpg). The old painted bg-* slots (art/bg-ridge/forge/road/tavern)
+#          are no longer used by the site and are not written any more; the page backgrounds are
+#          img/ridge, forge and tavern (-1080/-1920), made outside this script.
 #   CREST  the brand crest PNGs
 #   CLIPS  1080p gameplay clips of our own five-druid team (stills are grabbed with ffmpeg)
-# If a painting is missing, its slot is built from a blurred gameplay still instead, so the page
-# never points at a missing file. Replace a painting later by running this again.
-#
 # Rules for stills: no login screen or account email, no chat lines with other players' names
 # (crop them out), no Blizzard logos. Never use clip 12 (another player's nameplate).
 import pathlib, subprocess, sys, tempfile
-from PIL import Image, ImageFilter, ImageEnhance
+from PIL import Image
 
 ART = pathlib.Path("F:/Dev/ForeverMultibox/docs/studio/site-art/2026-12-19")
 CREST = pathlib.Path("F:/Dev/ForeverMultibox/docs/studio/brand")
@@ -42,23 +41,6 @@ def save(im, name, width, q, method=6):
         q -= 5
     print(f"{name:32} {im.width}x{im.height}  {path.stat().st_size // 1024} KB  q{q}")
 
-def blurred(im):
-    im = im.filter(ImageFilter.GaussianBlur(14))
-    return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(.8)).enhance(.7)
-
-# --- background slots: painting if present, else blurred gameplay ---
-slots = {
-    "bg-ridge": ("ridge.png", ("13", 3, (124, 48, 1796, 986))),
-    "bg-forge": ("forge.png", ("15", 3, (124, 48, 1796, 986))),
-    "bg-road": ("road.png", ("15", 8, (124, 48, 1796, 986))),
-    "bg-tavern": ("tavern.png", ("20", 6, (960, 48, 1796, 520))),
-}
-for slot, (paint, (clip, t, crop)) in slots.items():
-    p = ART / paint
-    im = Image.open(p).convert("RGB") if p.exists() else blurred(frame(clip, t, crop))
-    save(im, f"art/{slot}.webp", 1920, 74)
-    save(im, f"art/{slot}-800.webp", 800, 68)
-
 share = ART / "forever-multibox-share.png"
 if share.exists():
     save(Image.open(share).convert("RGB").resize((1200, 630), Image.LANCZOS), "art/og.jpg", 1200, 82)
@@ -75,6 +57,8 @@ five = frame("13", 3)
 save(five, "img/five-windows.webp", 1200, 72)
 save(five, "img/five-windows-720.webp", 720, 70)
 
+# NOTE (19 Dec): the site no longer uses img/g-* or img/crest-384.webp (the gallery is now
+# assets/footage/); these still write them. Delete the extra files after a run, or drop these blocks.
 # --- gallery (all five windows, or the leader's window cropped right of its chat box) ---
 gallery = {
     "g-wrath": ("09", 6, (124, 48, 1796, 986)),

@@ -4,7 +4,7 @@
 
 The add-on sets up bars, keys, follow, invites and loot on every character, and can make your team in the game on its own. The optional Windows launcher opens and arranges your game windows. You press each key yourself, one window at a time.
 
-**Website, videos and help:** https://wadeoce.github.io/ForeverMultibox-releases/
+**Website, videos and help:** https://forevermultibox.com/
 
 ## Download
 

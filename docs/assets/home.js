@@ -1,191 +1,292 @@
-/* Home page motion: hero tilt, the "one player, five windows" story and the ember canvas.
-   One passive scroll listener, at most one frame of work per animation frame, transforms only.
-   No timed or automatic scrolling: the page only moves when the visitor scrolls.
-   Desktop (wide and tall enough): the story pins for a short track and each step needs a small scroll.
-   Phones: the story stays stacked, and each step's window lights up as its card scrolls in.
-   With reduced motion (or no JS) the page is static and every step is shown at once. */
+/* Forever Multibox home page: the hero plays like a slideshow by itself, the videos grid reads
+   videos.json, and one muted gameplay loop plays only while it is on screen.
+   No scroll handling: the page uses plain native scrolling. */
 (function () {
   "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var wide = window.matchMedia("(min-width: 801px) and (min-height: 560px)");
-  var hero = document.getElementById("hero");
-  var story = document.getElementById("story");
-  if (!hero || !story) return;
-  var screen = document.getElementById("screen");
-  var steps = story.querySelectorAll(".step");
-  var bars = story.querySelectorAll(".meter i");
-  var wins = story.querySelectorAll(".desk .win");
-  var current = -1, ticking = false, mode = "", io = null;
+  var DUR = 6500;                       // ms per slide (matches --dur in style.css)
+  var show = document.getElementById("show");
+  if (!show) return;
+  var slides = [].slice.call(show.querySelectorAll(".slide"));
+  var caps = [].slice.call(show.querySelectorAll(".cap"));
+  var segs = [].slice.call(show.querySelectorAll(".seg"));
+  var fills = segs.map(function (s) { return s.querySelector("b"); });
+  var capsBox = document.getElementById("caps");
+  var playBtn = show.querySelector(".ctl.play");
+  var N = slides.length;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // which desk windows are lit (already pressed) and active (this press), per step
-  function plan(i) {
-    var w = (steps[i].getAttribute("data-w") || "").split(" ");
-    var act = [], lit = [];
-    if (w[0] === "all" || w[0] === "") { for (var a = 0; a < 5; a++) lit.push(a); }
-    else if (w[0] !== "") {
-      for (var b = 0; b < w.length; b++) act.push(+w[b]);
-      for (var c = 0; c < act[0]; c++) lit.push(c);
-    }
-    return { act: act, lit: lit };
-  }
-  function setStep(i) {
-    if (i === current) return;
-    current = i;
-    story.setAttribute("data-s", String(i));
-    var p = plan(i);
-    for (var n = 0; n < steps.length; n++) steps[n].classList.toggle("on", n === i);
-    for (var m = 0; m < bars.length; m++) bars[m].classList.toggle("on", m <= i);
-    for (var k = 0; k < wins.length; k++) {
-      wins[k].classList.toggle("active", p.act.indexOf(k) !== -1);
-      wins[k].classList.toggle("lit", p.lit.indexOf(k) !== -1);
-    }
-  }
-  function frame() {
-    ticking = false;
-    var vh = window.innerHeight;
-    if (screen) screen.style.setProperty("--hp", Math.min(1, Math.max(0, window.scrollY / (vh * 0.8))).toFixed(3));
-    if (mode !== "pin") return;
-    var r = story.getBoundingClientRect();
-    var span = r.height - vh;
-    var k = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    setStep(Math.min(steps.length - 1, Math.floor(k * steps.length)));
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  var cur = 0, elapsed = 0, last = 0;
+  var userPaused = reduce;              // reduced motion: never auto-advance unless the visitor presses Play
+  var hover = false, focusIn = false, hidden = document.hidden, offscreen = false;
+  // an explicit Play wins over the hover/focus pauses until the next pointer-enter or focus-in
+  // (otherwise pressing Play while on the controls would flip the label but never advance)
+  var playOverride = false;
+  var offTimer = 0;
 
-  function enable() {
-    var next = reduce.matches ? "off" : (wide.matches ? "pin" : "io");
-    if (next === mode) return;
-    mode = next;
-    story.classList.toggle("live", mode === "pin");
-    story.classList.toggle("io", mode === "io");
-    if (io) { io.disconnect(); io = null; }
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
-    current = -1;
-    if (mode === "off") {
-      if (screen) screen.style.removeProperty("--hp");
-      story.removeAttribute("data-s");
-      for (var n = 0; n < steps.length; n++) { steps[n].classList.add("on"); steps[n].classList.add("in"); }
-      for (var k = 0; k < wins.length; k++) { wins[k].classList.remove("active"); wins[k].classList.add("lit"); }
-      return;
-    }
-    for (var s = 0; s < steps.length; s++) steps[s].classList.remove("in");
-    if (mode === "io") {
-      story.removeAttribute("data-s");
-      for (var q = 0; q < steps.length; q++) steps[q].classList.add("on");
-      if ("IntersectionObserver" in window) {
-        io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); io.unobserve(e.target); } });
-        }, { rootMargin: "0px 0px -30% 0px", threshold: 0.2 });
-        for (var t = 0; t < steps.length; t++) io.observe(steps[t]);
-      } else {
-        for (var u = 0; u < steps.length; u++) steps[u].classList.add("in");
-      }
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    frame();
+  /* ---- lazy image loading: first slide is eager, the rest load when they are next ---- */
+  function load(i) {
+    var s = slides[(i + N) % N];
+    if (!s || s.dataset.loaded) return;
+    s.dataset.loaded = "1";
+    [].forEach.call(s.querySelectorAll("img[data-src]"), function (img) {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute("data-src");
+      img.decoding = "async";
+    });
+  }
+  slides[0].dataset.loaded = "1";
+  function ready(img) { img.classList.add("ok"); }
+  [].forEach.call(show.querySelectorAll(".slide img"), function (img) {
+    if (img.complete && img.naturalWidth) ready(img);
+    else img.addEventListener("load", function () { ready(img); });
+  });
+
+  // "stopped" is what the Play/Pause button shows: paused by the visitor, or held by hover/focus
+  function stopped() { return userPaused || ((hover || focusIn) && !playOverride); }
+  function paused() { return stopped() || hidden || offscreen; }
+
+  function syncPaused() {
+    var p = paused();
+    show.classList.toggle("paused", p);
+    // announce slide changes only when the visitor is driving
+    capsBox.setAttribute("aria-live", userPaused ? "polite" : "off");
+    playBtn.setAttribute("aria-label", stopped() ? "Play slideshow" : "Pause slideshow");
+    show.classList.toggle("user-paused", userPaused);
   }
 
-  /* forward glide (replaces CSS scroll-snap, which pulled small scrolls back): when a wheel or touch
-     scroll stops a little short of the next section start, or of the next story step on desktop,
-     glide on to it. Only in the direction the visitor scrolled, never backwards, never by itself,
-     never after keyboard, find-in-page or link jumps, and never with reduced motion. */
-  var sections = document.querySelectorAll(".snap");
-  var dir = 0, lastInput = 0, gliding = false, endTimer = 0, touchY = null;
-  function targets() {
-    var y = window.scrollY, bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    var list = [];
-    for (var i = 0; i < sections.length; i++) {
-      var top = sections[i].getBoundingClientRect().top + y;
-      list.push(sections[i] === story && mode === "pin" ? top : Math.max(0, top - bar));
-    }
-    if (mode === "pin") {
-      var r = story.getBoundingClientRect(), span = r.height - window.innerHeight, st = r.top + y;
-      for (var j = 1; j < steps.length; j++) list.push(Math.ceil(st + span * j / steps.length) + 1);
-    }
-    return list;
+  function go(n, fromUser) {
+    n = (n + N) % N;
+    if (n === cur) { elapsed = 0; return; }
+    load(n);
+    var prev = cur;
+    var leaving = slides[prev];
+    // freeze the leaving slide at whatever opacity it shows now (1 normally; less if
+    // the visitor clicks again mid-fade) so it never jumps, then fade the new one over it
+    var op = parseFloat(getComputedStyle(leaving).opacity) || 0;
+    slides.forEach(function (s, i) { if (i !== prev && i !== n) { s.classList.remove("is-off"); s.style.opacity = ""; } });
+    leaving.style.opacity = op.toFixed(3);
+    leaving.classList.remove("is-on");
+    leaving.classList.add("is-off");
+    clearTimeout(offTimer);
+    offTimer = setTimeout(function () { leaving.classList.remove("is-off"); leaving.style.opacity = ""; }, 1600);
+
+    // restart the Ken Burns on the incoming slide
+    var on = slides[n];
+    on.classList.remove("is-off");
+    on.style.opacity = "";
+    void on.offsetWidth;
+    on.classList.add("is-on");
+
+    caps[prev].classList.remove("is-on");
+    caps[prev].setAttribute("aria-hidden", "true");
+    caps[n].classList.add("is-on");
+    caps[n].removeAttribute("aria-hidden");
+
+    segs.forEach(function (s, i) {
+      s.classList.toggle("is-on", i === n);
+      s.classList.toggle("done", i < n);
+      if (i === n) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current");
+      fills[i].style.transform = i < n ? "scaleX(1)" : "scaleX(0)";
+    });
+    cur = n;
+    elapsed = 0;
+    load(n + 1);                         // warm the next one
+    desk.reset();
   }
-  function settle() {
-    endTimer = 0;
-    if (gliding) { gliding = false; return; }
-    if (reduce.matches || !dir || Date.now() - lastInput > 1200) return;
-    var y = window.scrollY, reach = window.innerHeight * 0.35, best = null, t = targets();
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    for (var i = 0; i < t.length; i++) {
-      var d = (t[i] - y) * dir;
-      if (d > 2 && d <= reach && t[i] <= max && (best === null || d < (best - y) * dir)) best = t[i];
+
+  /* ---- slide 3: light up one window at a time, like one key press each ---- */
+  var desk = (function () {
+    var wins = [].slice.call(show.querySelectorAll(".desk .win"));
+    var lit = -1;
+    return {
+      tick: function (t) {
+        if (cur !== 2 || !wins.length || reduce) return;
+        var i = Math.min(wins.length - 1, Math.floor((t - 900) / 1000));
+        if (i !== lit) {
+          wins.forEach(function (w, k) { w.classList.toggle("hit", k === i); });
+          lit = i;
+        }
+      },
+      reset: function () { lit = -1; wins.forEach(function (w) { w.classList.remove("hit"); }); }
+    };
+  })();
+
+  function frame(now) {
+    var dt = last ? Math.min(now - last, 100) : 0;
+    last = now;
+    if (!paused()) {
+      elapsed += dt;
+      if (elapsed >= DUR) go(cur + 1);
     }
-    dir = 0;
-    if (best !== null) { gliding = true; window.scrollTo({ top: best, behavior: "smooth" }); }
+    fills[cur].style.transform = "scaleX(" + Math.min(1, elapsed / DUR).toFixed(4) + ")";
+    desk.tick(elapsed);
+    requestAnimationFrame(frame);
   }
-  function input(d) { if (d) { dir = d > 0 ? 1 : -1; lastInput = Date.now(); gliding = false; } }
-  window.addEventListener("wheel", function (e) { input(e.deltaY); }, { passive: true });
-  window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener("touchmove", function (e) {
-    if (touchY === null) return;
-    input(touchY - e.touches[0].clientY); touchY = e.touches[0].clientY;
+
+  /* ---- controls ---- */
+  segs.forEach(function (s, i) { s.addEventListener("click", function () { go(i, true); }); });
+  show.querySelector(".ctl.prev").addEventListener("click", function () { go(cur - 1, true); });
+  show.querySelector(".ctl.next").addEventListener("click", function () { go(cur + 1, true); });
+  playBtn.addEventListener("click", function () {
+    // the button always does what its icon shows: Play when the show is stopped (even if only
+    // held by hover or focus on the controls), Pause when it is running
+    if (stopped()) { userPaused = false; playOverride = true; if (elapsed >= DUR) elapsed = 0; }
+    else { userPaused = true; playOverride = false; }
+    syncPaused();
+  });
+  show.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("a")) return;
+    if (e.key === "ArrowRight") { go(cur + 1, true); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { go(cur - 1, true); e.preventDefault(); }
+  });
+
+  /* pause while the pointer rests on the words, buttons or controls (not the whole picture,
+     or a resting mouse would stop the show), while anything inside has keyboard focus,
+     while the tab is hidden, and while the hero is scrolled away */
+  [show.querySelector(".hero-inner"), show.querySelector(".controls")].forEach(function (el) {
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hover = true; playOverride = false; syncPaused(); } });
+    el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; syncPaused(); } });
+  });
+  show.addEventListener("focusin", function (e) {
+    if (e.target.matches(":focus-visible")) { focusIn = true; playOverride = false; syncPaused(); }
+  });
+  show.addEventListener("focusout", function (e) {
+    if (!show.contains(e.relatedTarget)) { focusIn = false; syncPaused(); }
+  });
+  document.addEventListener("visibilitychange", function () { hidden = document.hidden; last = 0; syncPaused(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { offscreen = !es[0].isIntersecting; syncPaused(); }, { threshold: 0.25 }).observe(show);
+  }
+
+  /* swipe on phones */
+  var sx = 0, sy = 0, st = 0;
+  show.addEventListener("touchstart", function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+  show.addEventListener("touchend", function (e) {
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) go(cur + (dx < 0 ? 1 : -1), true);
   }, { passive: true });
-  window.addEventListener("keydown", function () { dir = 0; });
-  document.addEventListener("click", function () { dir = 0; });
-  window.addEventListener("hashchange", function () { dir = 0; });
-  /* glide switched off 19 Dec: Jess felt the extra scroll after his own as weird. Scrolling goes exactly where the wheel takes it. */
-  if (false) window.addEventListener("scrollend", settle);
 
+  caps.forEach(function (c, i) { if (i) c.setAttribute("aria-hidden", "true"); });
+  syncPaused();
+  // load slide 2 after the first paint settles, the rest on demand
+  if (document.readyState === "complete") load(1); else window.addEventListener("load", function () { load(1); });
+  requestAnimationFrame(frame);
 
-  /* ember particles: 36 on desktop, 14 on phones, DPR <= 1.5, paused when off screen, hidden tab or reduced motion */
-  var cv = document.getElementById("embers");
-  var ctx = cv && cv.getContext && cv.getContext("2d");
-  var parts = [], running = false, visible = true, raf = 0, W = 0, H = 0, lastW = -1;
-  function spawn(any) {
-    return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: 0.6 + Math.random() * 1.9,
-      vy: 0.25 + Math.random() * 0.75, vx: (Math.random() - 0.5) * 0.3, a: 0.35 + Math.random() * 0.6, ph: Math.random() * 6.28 };
+  /* ---- header turns solid after the first screen ---- */
+  var top = document.getElementById("top");
+  if (top && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { top.classList.toggle("solid", !es[0].isIntersecting); },
+      { rootMargin: "-80px 0px 0px 0px", threshold: 0.12 }).observe(show);
   }
-  function size() {
-    if (!ctx) return;
-    var w = cv.clientWidth;
-    if (w === lastW || !w) return; // phones fire resize while the address bar moves: only rebuild when the width changes
-    lastW = w;
-    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    W = w; H = cv.clientHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 600 ? 14 : 36;
-    parts = [];
-    for (var i = 0; i < n; i++) parts.push(spawn(true));
-  }
-  function draw() {
-    raf = 0;
-    if (!running) return;
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
-    for (var i = 0; i < parts.length; i++) {
-      var q = parts[i];
-      q.y -= q.vy; q.ph += 0.02; q.x += q.vx + Math.sin(q.ph) * 0.25;
-      if (q.y < -10) parts[i] = q = spawn(false);
-      var fade = Math.min(1, q.y / (H * 0.5));
-      ctx.fillStyle = "rgba(255," + (106 + (q.r * 30 | 0)) + ",26," + (q.a * fade).toFixed(3) + ")";
-      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
-    }
-    raf = requestAnimationFrame(draw);
-  }
-  function setRunning() {
-    if (!ctx) return;
-    var go = visible && !document.hidden && !reduce.matches;
-    if (go) size();
-    if (go && !running) { running = true; if (!raf) raf = requestAnimationFrame(draw); }
-    else if (!go && running) { running = false; ctx.clearRect(0, 0, W, H); }
-  }
-  if (ctx) {
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRunning(); }).observe(cv);
-    }
-    document.addEventListener("visibilitychange", setRunning);
-    window.addEventListener("resize", size, { passive: true });
-  }
+})();
 
-  function listen(mq, fn) { if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn); }
-  listen(reduce, function () { enable(); setRunning(); });
-  listen(wide, enable);
-  enable(); setRunning();
+/* ---- videos grid from videos.json ---- */
+(function () {
+  var box = document.getElementById("videos");
+  if (!box || !window.fetch) return;
+  var count = parseInt(box.getAttribute("data-count"), 10) || 6;
+  var LOCAL = ["jFae9Br3tr8", "WvV_FLe-AE0", "AHltU3bZoMY", "iYIs6LODwk0", "BLZE30ajLJQ"];
+  function fallback() {
+    box.textContent = "";
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode("Our videos are on "));
+    var l = document.createElement("a");
+    l.href = "https://www.youtube.com/@ForeverMultibox";
+    l.textContent = "YouTube";
+    p.appendChild(l);
+    p.appendChild(document.createTextNode("."));
+    box.appendChild(p);
+  }
+  fetch("videos.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(function (data) {
+      var shown = 0;
+      // one row: the newest long video first (wide tile), then the newest shorts
+      var all = (data.videos || []).filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v.id || ""); });
+      var longOne = all.filter(function (v) { return v.kind === "long"; })[0];
+      // hand-picked shorts from across the channel (different days, different footage),
+      // then the newest others if a pick is missing
+      var picks = (box.getAttribute("data-picks") || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      var chosen = picks.map(function (id) { return all.filter(function (v) { return v.id === id && v !== longOne; })[0]; }).filter(Boolean);
+      var rest = all.filter(function (v) { return v !== longOne && v.kind !== "long" && chosen.indexOf(v) < 0; });
+      var list = (longOne ? [longOne] : []).concat(chosen, rest);
+      // data-count = number of shorts; the wide long-video tile comes on top of that
+      list.slice(0, count + (longOne ? 1 : 0)).forEach(function (v) {
+        var a = document.createElement("a");
+        a.className = v.kind === "long" ? "vid long" : "vid";
+        a.setAttribute("aria-label", (v.title || "Video") + " (play video)");
+        a.href = "https://www.youtube.com/watch?v=" + v.id;
+        a.setAttribute("data-video-id", v.id);
+        a.setAttribute("data-video-title", v.title || "Video");
+        if (v.kind !== "long") a.setAttribute("data-short", "1");
+        var th = document.createElement("span");
+        th.className = "th";
+        var img = document.createElement("img");
+        // local poster when we have one (sharp, right shape); YouTube's picture otherwise
+        var yt = "https://img.youtube.com/vi/" + v.id + "/hqdefault.jpg";
+        if (LOCAL.indexOf(v.id) >= 0) {
+          img.src = "assets/img/v/" + v.id + ".webp";
+          img.onerror = function () { img.onerror = null; img.src = yt; a.classList.add("yt"); };
+        } else { img.src = yt; a.classList.add("yt"); }
+        img.alt = "";
+        img.width = 480; img.height = 360;
+        img.loading = "lazy"; img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        var pl = document.createElement("span");
+        pl.className = "pl"; pl.setAttribute("aria-hidden", "true");
+        th.appendChild(img); th.appendChild(pl);
+        var t = document.createElement("span");
+        t.className = "t";
+        t.textContent = v.title || "Watch on YouTube";
+        var m = document.createElement("small");
+        m.textContent = (v.kind === "long" ? "Video" : "Short") + (v.date ? " · " + v.date : "");
+        a.appendChild(th); a.appendChild(t); a.appendChild(m);
+        box.appendChild(a);
+        shown++;
+      });
+      if (!shown) fallback();
+    })
+    .catch(fallback);
+})();
+
+/* ---- the one gameplay loop: poster first, loads and plays only while on screen,
+   paused off-screen, never starts by itself with reduced motion or Save-Data ---- */
+(function () {
+  var box = document.getElementById("loop");
+  if (!box) return;
+  var v = box.querySelector("video"), btn = box.querySelector(".loopbtn");
+  if (!v || !btn) return;
+  var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var auto = !(mq && mq.matches) && !saveData;
+  var visible = false, userPaused = false;
+  function state() {
+    var playing = !v.paused;
+    box.classList.toggle("is-paused", !playing);
+    btn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+  }
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () { state(); }); }
+  v.addEventListener("play", state);
+  v.addEventListener("pause", state);
+  btn.hidden = false;
+  btn.addEventListener("click", function () {
+    if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", function () {
+    auto = !mq.matches && !saveData;
+    if (!auto && !v.paused) v.pause();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (!visible) { if (!v.paused) v.pause(); }
+      else if (auto && !userPaused) play();
+    }, { threshold: 0.35 }).observe(box);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { if (!v.paused) v.pause(); }
+    else if (visible && auto && !userPaused) play();
+  });
+  state();
 })();
