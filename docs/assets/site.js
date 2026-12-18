@@ -18,6 +18,16 @@
   }, { passive: true });
   bar();
 
+  /* phone menu (<details>): close on a link, a click outside or Escape */
+  var menu = document.querySelector(".pmenu");
+  if (menu) {
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) menu.open = false; });
+    document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    });
+  }
+
   /* inner pages: section heads and blocks fade in as they arrive */
   var main = document.querySelector("main.page");
   if (main) {

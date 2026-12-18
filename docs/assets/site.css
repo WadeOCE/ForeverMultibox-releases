@@ -50,7 +50,20 @@ blockquote cite{display:block;margin-top:6px;font-size:14px;color:var(--dim);fon
 .top .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:3px;background:var(--red);color:var(--pale);text-decoration:none;font-weight:600;font-size:14px;
   box-shadow:0 4px 18px rgba(255,106,26,.25)}
 .top .cta:hover{background:#74140E;color:var(--pale)}
-@media (max-width:800px){.top nav{display:none}.top .cta{margin-left:auto}}
+/* phone menu: a plain <details>, so it works without JS */
+.pmenu{display:none;position:relative}
+.pmenu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--deep);border-radius:3px;background:rgba(20,16,13,.6);cursor:pointer}
+.pmenu summary::-webkit-details-marker{display:none}
+.pmenu summary:focus-visible{outline:2px solid var(--pale);outline-offset:3px}
+.burger,.burger::before,.burger::after{display:block;width:20px;height:2px;background:var(--gold);border-radius:1px}
+.burger{position:relative}.burger::before,.burger::after{content:"";position:absolute;left:0}.burger::before{top:-6px}.burger::after{top:6px}
+.pmenu[open] .burger{background:transparent}.pmenu[open] .burger::before{top:0;transform:rotate(45deg)}.pmenu[open] .burger::after{top:0;transform:rotate(-45deg)}
+.top .pmenu nav{display:flex;flex-direction:column;gap:0;position:absolute;right:0;top:calc(100% + 10px);min-width:220px;margin:0;padding:6px 0;
+  background:var(--vellum),var(--stone);border:1px solid var(--deep);border-radius:4px;box-shadow:0 0 0 1px var(--black),0 18px 40px rgba(0,0,0,.6)}
+.top .pmenu nav a{display:block;padding:11px 18px;font-size:16px;border-bottom:0}
+.top .pmenu nav a[aria-current]{border-left:3px solid var(--gold);padding-left:15px}
+@media (max-width:800px){.top > nav{display:none}.pmenu{display:block;margin-left:auto}.top .cta{margin-left:0}}
+@media (max-width:480px){.top{gap:8px}.brand{font-size:12px;letter-spacing:.05em;gap:7px}.brand img{width:32px;height:32px}.top .cta{padding:0 12px}}
 @media (max-width:360px){.brand span{display:none}}
 
 /* ---------- buttons ---------- */
@@ -127,7 +140,6 @@ img.l-back{object-fit:cover;object-position:50% 62%;filter:brightness(.74)}
   .hero h1{font-size:clamp(38px,11.5vw,56px)}.hero .lead{margin:10px auto 14px;font-size:16px;line-height:1.5}
   .hero .btns{gap:8px}.hero .btns .btn{padding:8px 14px}
   .ver{margin-top:10px;font-size:13px}
-  .brand{font-size:13px;letter-spacing:.1em}
 }
 @media (max-width:419px){.hero .btns .btn.alt{flex:1 1 100%}}
 
