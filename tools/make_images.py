@@ -91,6 +91,9 @@ for name, (clip, t, crop) in gallery.items():
 # --- guide figure: leader + one follower (clip 09 at 6 s) ---
 save(frame("09", 6, (124, 48, 1796, 675)), "img/leader-window.webp", 960, 68)
 save(frame("09", 6, (124, 675, 540, 986)), "img/follower-window.webp", 480, 70)
+# home page story: the other three followers from the same frame (follower 1 is follower-window.webp)
+for n, x0 in ((2, 542), (3, 961), (4, 1380)):
+    save(frame("09", 6, (x0, 675, x0 + 416, 986)), f"img/follower-{n}.webp", 480, 70)
 
 big = [p for p in OUT.rglob("*") if p.is_file() and p.stat().st_size > LIMIT]
 if big:

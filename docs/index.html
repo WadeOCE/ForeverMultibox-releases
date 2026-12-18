@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,11 +54,7 @@
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="filigree" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 116V22Q4 4 22 4h94" stroke-width="2.2"/><path d="M12 116V28Q12 12 28 12h88" stroke-width="1" opacity=".7"/><path d="M22 60c0-20 10-34 30-38M60 22c-14 4-22 14-22 30" stroke-width="1.4"/><path d="M30 30c8 2 12 8 10 16-6-2-10-8-10-16z" fill="currentColor" opacity=".85"/><path d="M20 84c6-6 6-14 0-20M84 20c-6 6-14 6-20 0" stroke-width="1.2"/><circle cx="22" cy="22" r="5" fill="currentColor"/><circle cx="22" cy="22" r="9" stroke-width="1"/></g></symbol>
-<symbol id="rule" viewBox="0 0 600 22"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 11H262M338 11H590"/><path d="M262 11c10-10 22-10 28 0 6 10 18 10 28 0s22-10 20 0c-2 10-16 10-20 0"/></g><circle cx="300" cy="11" r="3" fill="currentColor"/></symbol>
-</svg>
-<a class="skip" href="#keys">Skip to content</a>
+<a class="skip" href="#story">Skip to content</a>
 <header class="top" data-solid="0.6">
 <a class="brand" href="index.html"><img src="assets/img/crest-192.webp" alt="Forever Multibox crest" width="36" height="36"><span>Forever Multibox</span></a>
 <nav aria-label="Main">
@@ -80,16 +76,13 @@
 <a class="cta" href="#get">Download</a>
 </header>
 <main>
-<section class="hero" id="hero" aria-labelledby="title">
-<div class="stage">
-<img class="layer l-back" src="assets/art/bg-ridge-800.webp" srcset="assets/art/bg-ridge-800.webp 800w, assets/art/bg-ridge.webp 1920w" sizes="112vw" width="1920" height="1080" alt="" fetchpriority="high">
-<div class="layer l-mist" aria-hidden="true"></div>
-<div class="layer l-shade" aria-hidden="true"></div>
+<section class="hero snap" id="hero" aria-labelledby="title">
+<div class="band-bg" aria-hidden="true"><img src="assets/art/bg-ridge-800.webp" srcset="assets/art/bg-ridge-800.webp 800w, assets/art/bg-ridge.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></div>
 <canvas id="embers" aria-hidden="true"></canvas>
+<div class="hero-grid">
 <div class="hero-copy">
-<div class="seal-wrap"><img class="seal" src="assets/img/crest-384.webp" srcset="assets/img/crest-192.webp 192w, assets/img/crest-384.webp 384w" sizes="(max-width:480px) 88px, 150px" width="150" height="150" alt="Forever Multibox crest"></div>
-<p class="kicker">Free · fan-made · WoW Forever</p>
-<h1 id="title">One player, whole team.</h1>
+<p class="eyebrow"><img src="assets/img/crest-192.webp" alt="" width="44" height="44">Free · fan-made · WoW Forever</p>
+<h1 id="title">One player, <span class="acc">whole team.</span></h1>
 <p class="lead">Forever Multibox is a free, fan-made add-on for multiboxing in WoW Forever. Play a team of 2 to 5 of your own characters, one key press at a time.</p>
 <div class="btns" id="download">
 <a class="btn" href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">Download 1.83.1: add-on + Windows launcher</a>
@@ -97,48 +90,58 @@
 <a class="btn alt" href="https://addons.wago.io/addons/forever-multibox">Add-on only on Wago</a>
 </div>
 <p class="ver">Version 1.83.1, 18 Dec 2026. Public beta: it works and is used daily, but expect rough edges.</p>
+<p class="rule-pill"><span class="dot" aria-hidden="true"></span><span><strong>One key press = one action in one game window. No broadcasting.</strong> Stop pressing keys and your characters stop.</span></p>
 </div>
-<p class="hero-rule" aria-hidden="true">One key press = one action in one game window.<small>No broadcasting. Stop pressing keys and your characters stop.</small></p>
+<figure class="screen glass" id="screen">
+<picture>
+<source media="(max-width:800px)" srcset="assets/img/five-windows-720.webp">
+<img src="assets/img/five-windows.webp" width="1200" height="673" alt="Five game windows from one player's team of five druids: the leader's window on top and four followers below." fetchpriority="high" decoding="async">
+</picture>
+<figcaption class="tag">Our own five-druid team. Leader on top, four followers below.</figcaption>
+</figure>
+</div>
 <div class="cue" aria-hidden="true">Scroll</div>
-</div>
 </section>
 
-<section class="keys" id="keys" aria-labelledby="k0">
+<section class="story snap" id="story" aria-labelledby="story-h">
 <div class="band-bg" aria-hidden="true"><img src="assets/art/bg-forge-800.webp" srcset="assets/art/bg-forge-800.webp 800w, assets/art/bg-forge.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+<div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="pin">
 <div class="copycol">
+<h2 id="story-h">One player. Five windows. <span class="acc">Every press is yours.</span></h2>
 <ol class="steps">
-<li class="step on"><span class="n">The rule</span><h2 class="t" id="k0">One key press. One window.</h2><p><strong>One key press = one action in one game window. No broadcasting.</strong> Your keys and clicks are never copied to other windows.</p></li>
-<li class="step"><span class="n">Window 1 · leader</span><h3 class="t">You press, the leader acts.</h3><p>Fighting, moving, casting and targeting are always your own key press.</p></li>
-<li class="step"><span class="n">Window 2 · follower</span><h3 class="t">Next window, next press.</h3><p>Switch to the next window yourself and use the actual attack key there: on a new setup usually <kbd>1</kbd>.</p></li>
-<li class="step"><span class="n">Windows 3 and 4</span><h3 class="t">Each one is yours.</h3><p>Every key goes to one window, and that character does one thing.</p></li>
-<li class="step"><span class="n">Window 5</span><h3 class="t">Stop pressing, they stop.</h3><p><strong>Strict mode</strong>: one switch that turns off every helper that acts without a key press. It is on for a new install.</p></li>
-<li class="step"><span class="n">Whole team</span><h3 class="t">Five of your own characters.</h3><p>Five windows, five presses. Nothing is copied to other windows. <a href="allowed.html">Is multiboxing allowed?</a></p></li>
+<li class="step on" data-w=""><span class="n">The rule</span><h3 class="t">One key press. One window.</h3><p><strong>One key press = one action in one game window. No broadcasting.</strong> Your keys and clicks are never copied to other windows.</p></li>
+<li class="step" data-w="0"><span class="n">Window 1 · leader</span><h3 class="t">You press, the leader acts.</h3><p>Fighting, moving, casting and targeting are always your own key press.</p>
+<div class="thumbs one wide"><figure class="win"><img src="assets/img/leader-window.webp" width="960" height="360" alt="" loading="lazy" decoding="async"><span class="label">Window 1 · leader</span><span class="key">1</span></figure></div></li>
+<li class="step" data-w="1"><span class="n">Window 2 · follower</span><h3 class="t">Next window, next press.</h3><p>Switch to the next window yourself and use the actual attack key there: on a new setup usually <kbd>1</kbd>.</p>
+<div class="thumbs one"><figure class="win"><img src="assets/img/follower-window.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 2</span><span class="key">1</span></figure></div></li>
+<li class="step" data-w="2 3"><span class="n">Windows 3 and 4</span><h3 class="t">Each one is yours.</h3><p>Every key goes to one window, and that character does one thing.</p>
+<div class="thumbs two"><figure class="win"><img src="assets/img/follower-2.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 3</span><span class="key">1</span></figure><figure class="win"><img src="assets/img/follower-3.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 4</span><span class="key">1</span></figure></div></li>
+<li class="step" data-w="4"><span class="n">Window 5</span><h3 class="t">Stop pressing, they stop.</h3><p><strong>Strict mode</strong>: one switch that turns off every helper that acts without a key press. It is on for a new install.</p>
+<div class="thumbs one"><figure class="win"><img src="assets/img/follower-4.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 5</span><span class="key">1</span></figure></div></li>
+<li class="step" data-w="all"><span class="n">Whole team</span><h3 class="t">Five of your own characters.</h3><p>Five windows, five presses. Nothing is copied to other windows. <a href="allowed.html">Is multiboxing allowed?</a></p></li>
 </ol>
 <div class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<figure class="screen gilt">
-<svg class="corner tl" aria-hidden="true"><use href="#filigree"/></svg><svg class="corner tr" aria-hidden="true"><use href="#filigree"/></svg><svg class="corner bl" aria-hidden="true"><use href="#filigree"/></svg><svg class="corner br" aria-hidden="true"><use href="#filigree"/></svg>
-<div class="frame"><picture>
-<source media="(max-width:800px)" srcset="assets/img/five-windows-720.webp">
-<img src="assets/img/five-windows.webp" width="1200" height="673" loading="lazy" decoding="async" alt="Five game windows from one player's team of five druids: the leader's window on top and four followers below.">
-</picture>
-<div class="spot all" aria-hidden="true" style="left:0;top:0;width:100%;height:100%"><b>Five windows, one player</b><span class="kc">1</span></div></div>
-<figcaption class="cap">Our own five-druid team. Leader on top, four followers below.</figcaption>
-</figure>
+<div class="desk" aria-hidden="true">
+<figure class="win lead-win"><img src="assets/img/leader-window.webp" width="960" height="360" alt="" loading="lazy" decoding="async"><span class="label">Window 1 · leader</span><span class="key">1</span></figure>
+<figure class="win"><img src="assets/img/follower-window.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 2</span><span class="key">1</span></figure>
+<figure class="win"><img src="assets/img/follower-2.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 3</span><span class="key">1</span></figure>
+<figure class="win"><img src="assets/img/follower-3.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 4</span><span class="key">1</span></figure>
+<figure class="win"><img src="assets/img/follower-4.webp" width="416" height="311" alt="" loading="lazy" decoding="async"><span class="label">Window 5</span><span class="key">1</span></figure>
+<p class="deskcap"><span class="c0">One key press = one action in one game window.</span><span class="c5">Five windows, five presses. Nothing is copied to other windows.</span></p>
 </div>
-</section>
-<section class="after-sec" aria-label="The rule">
-<div class="after-keys">
-<div class="rule marg reveal"><strong>One key press = one action in one game window. No broadcasting.</strong> Your keys and clicks are never copied to other windows. Fighting, moving, casting and targeting are always your own key press: stop pressing keys and your characters stop. <a href="allowed.html">Is multiboxing allowed?</a></div>
-<div class="marg gold reveal"><p class="dropcap" style="margin:0"><strong>The add-on works on its own.</strong> Group your characters in the game, press <strong>Make this group my team</strong> (or type <code>/fmb maketeam</code>) and Reload UI. The Windows launcher is an optional extra: it opens, arranges and switches your game windows for you.</p></div>
 </div>
 </section>
 
-<section class="chapter does" aria-labelledby="does">
-<div class="band-bg drift" aria-hidden="true"><img src="assets/art/bg-road-800.webp" srcset="assets/art/bg-road-800.webp 800w, assets/art/bg-road.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+<section class="chapter does snap" aria-labelledby="does">
+<div class="band-bg" aria-hidden="true"><img src="assets/art/bg-road-800.webp" srcset="assets/art/bg-road-800.webp 800w, assets/art/bg-road.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
 <div class="wrap">
-<div class="chead reveal"><span class="numeral" aria-hidden="true">II</span><h2 id="does">What it does</h2><svg class="ink" viewBox="0 0 600 22" aria-hidden="true"><use href="#rule"/></svg></div>
+<div class="chead reveal"><h2 id="does">What it <span class="acc">does</span></h2></div>
+<div class="duo">
+<div class="rule reveal"><strong>One key press = one action in one game window. No broadcasting.</strong> Your keys and clicks are never copied to other windows. Fighting, moving, casting and targeting are always your own key press: stop pressing keys and your characters stop. <a href="allowed.html">Is multiboxing allowed?</a></div>
+<div class="rule gold reveal"><strong>The add-on works on its own.</strong> Group your characters in the game, press <strong>Make this group my team</strong> (or type <code>/fmb maketeam</code>) and Reload UI. The Windows launcher is an optional extra: it opens, arranges and switches your game windows for you.</div>
+</div>
 <div class="grid">
 <div class="leaf reveal"><h3>Sets up your team</h3><p>Bars, team keys, macros, follow and invites on every character. Your bars change only after you answer the bar question, and <code>/fmb bars restore</code> puts your old ones back.</p></div>
 <div class="leaf reveal"><h3>Check your team keys</h3><p>On a new follower, try <kbd>1</kbd> for attack, <kbd>4</kbd> for loot, <kbd>5</kbd> for follow and <kbd>Alt+3</kbd> for food or drink. Check the buttons first. A Bartender4 leader can have its own spells here. With <strong>Keep my bars</strong>, team buttons can move or be missing. The Keys page can show defaults for missing buttons.</p></div>
@@ -150,35 +153,34 @@
 </div>
 </section>
 
-<section class="chapter watch" aria-labelledby="watch">
+<section class="chapter watch snap" aria-labelledby="watch">
 <div class="wrap">
-<div class="chead reveal"><span class="numeral" aria-hidden="true">III</span><h2 id="watch">Watch</h2><svg class="ink" viewBox="0 0 600 22" aria-hidden="true"><use href="#rule"/></svg>
+<div class="chead reveal"><h2 id="watch"><span class="acc">Watch</span></h2>
 <p>Real footage from our own teams in WoW Forever. Every key press in these videos is one action in one window.</p></div>
 <div class="vgrid" id="videos" data-count="9"></div>
 <noscript><p>Watch our videos on <a href="https://www.youtube.com/@ForeverMultibox">YouTube</a>.</p></noscript>
-<p style="text-align:center"><a href="https://www.youtube.com/@ForeverMultibox">All videos on our YouTube channel</a></p>
+<p class="more"><a href="https://www.youtube.com/@ForeverMultibox">All videos on our YouTube channel</a></p>
 
-<h3 class="reveal" id="stills" style="text-align:center;margin-top:64px">Stills from our own team</h3>
+<h3 class="reveal stills-h" id="stills">Stills from our own team</h3>
 <div class="gallery">
-<figure class="gilt wide reveal"><div class="ph"><img src="assets/img/g-wrath.webp" srcset="assets/img/g-wrath-480.webp 480w, assets/img/g-wrath.webp 960w" sizes="(max-width:800px) 84vw, 60vw" width="960" height="539" alt="All five druid windows fighting the same target in a purple forest." loading="lazy" decoding="async"></div><figcaption>All five druids on one target. Each cast is its own key press in its own window.</figcaption></figure>
-<figure class="gilt reveal"><div class="ph"><img src="assets/img/g-ghosts.webp" srcset="assets/img/g-ghosts-480.webp 480w, assets/img/g-ghosts.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="449" alt="The leader's window as a ghost next to the spirit healer." loading="lazy" decoding="async"></div><figcaption>It doesn't always go well: the whole team at the spirit healer.</figcaption></figure>
-<figure class="gilt reveal"><div class="ph"><img src="assets/img/g-ding.webp" srcset="assets/img/g-ding-480.webp 480w, assets/img/g-ding.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="449" alt="The leader's window in a spider cave, with two of the team's druids fighting next to it." loading="lazy" decoding="async"></div><figcaption>A cave full of spiders, and the team holds.</figcaption></figure>
-<figure class="gilt reveal"><div class="ph"><img src="assets/img/g-target.webp" srcset="assets/img/g-target-480.webp 480w, assets/img/g-target.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at a camp in a purple forest." loading="lazy" decoding="async"></div><figcaption>Five windows on one camp. Every attack is a press in that window.</figcaption></figure>
-<figure class="gilt reveal"><div class="ph"><img src="assets/img/g-dusk.webp" srcset="assets/img/g-dusk-480.webp 480w, assets/img/g-dusk.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at dusk." loading="lazy" decoding="async"></div><figcaption>Dusk at a camp, all five windows.</figcaption></figure>
-<figure class="gilt reveal"><div class="ph"><img src="assets/img/g-trainer.webp" srcset="assets/img/g-trainer-480.webp 480w, assets/img/g-trainer.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at a class trainer, each with the trainer window open." loading="lazy" decoding="async"></div><figcaption>Training day: each window at the class trainer.</figcaption></figure>
+<figure class="wide reveal"><div class="ph"><img src="assets/img/g-wrath.webp" srcset="assets/img/g-wrath-480.webp 480w, assets/img/g-wrath.webp 960w" sizes="(max-width:800px) 84vw, 60vw" width="960" height="539" alt="All five druid windows fighting the same target in a purple forest." loading="lazy" decoding="async"></div><figcaption>All five druids on one target. Each cast is its own key press in its own window.</figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="assets/img/g-ghosts.webp" srcset="assets/img/g-ghosts-480.webp 480w, assets/img/g-ghosts.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="449" alt="The leader's window as a ghost next to the spirit healer." loading="lazy" decoding="async"></div><figcaption>It doesn't always go well: the whole team at the spirit healer.</figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="assets/img/g-ding.webp" srcset="assets/img/g-ding-480.webp 480w, assets/img/g-ding.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="449" alt="The leader's window in a spider cave, with two of the team's druids fighting next to it." loading="lazy" decoding="async"></div><figcaption>A cave full of spiders, and the team holds.</figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="assets/img/g-target.webp" srcset="assets/img/g-target-480.webp 480w, assets/img/g-target.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at a camp in a purple forest." loading="lazy" decoding="async"></div><figcaption>Five windows on one camp. Every attack is a press in that window.</figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="assets/img/g-dusk.webp" srcset="assets/img/g-dusk-480.webp 480w, assets/img/g-dusk.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at dusk." loading="lazy" decoding="async"></div><figcaption>Dusk at a camp, all five windows.</figcaption></figure>
+<figure class="reveal"><div class="ph"><img src="assets/img/g-trainer.webp" srcset="assets/img/g-trainer-480.webp 480w, assets/img/g-trainer.webp 960w" sizes="(max-width:800px) 84vw, 30vw" width="960" height="539" alt="Five druid windows at a class trainer, each with the trainer window open." loading="lazy" decoding="async"></div><figcaption>Training day: each window at the class trainer.</figcaption></figure>
 </div>
 <p class="swipe" aria-hidden="true">Swipe for more</p>
 </div>
 </section>
 
-<section class="chapter get" id="get" aria-labelledby="get-h">
-<div class="band-bg drift" aria-hidden="true"><img src="assets/art/bg-tavern-800.webp" srcset="assets/art/bg-tavern-800.webp 800w, assets/art/bg-tavern.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+<section class="chapter get snap" id="get" aria-labelledby="get-h">
+<div class="band-bg" aria-hidden="true"><img src="assets/art/bg-tavern-800.webp" srcset="assets/art/bg-tavern-800.webp 800w, assets/art/bg-tavern.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
 <div class="wrap">
-<div class="chead reveal"><span class="numeral" aria-hidden="true">IV</span><h2 id="get-h">Start today</h2><svg class="ink" viewBox="0 0 600 22" aria-hidden="true"><use href="#rule"/></svg>
+<div class="chead reveal"><h2 id="get-h">Start <span class="acc">today</span></h2>
 <p>Choose <strong>one</strong> download. Close the game (and the launcher) before installing or updating.</p></div>
 <div class="panels">
-<div class="panel gilt reveal">
-<svg class="corner tl" aria-hidden="true"><use href="#filigree"/></svg><svg class="corner br" aria-hidden="true"><use href="#filigree"/></svg>
+<div class="panel reveal">
 <h3>Add-on only</h3>
 <ol>
 <li>Install it from <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> or <a href="https://addons.wago.io/addons/forever-multibox">Wago</a> with your add-on manager.</li>
@@ -186,8 +188,7 @@
 <li>Press <strong>Make this group my team</strong> in the hub (or type <code>/fmb maketeam</code>), then Reload UI in every window. Answer the bar question on each character.</li>
 </ol>
 </div>
-<div class="panel gilt reveal">
-<svg class="corner tl" aria-hidden="true"><use href="#filigree"/></svg><svg class="corner br" aria-hidden="true"><use href="#filigree"/></svg>
+<div class="panel reveal">
 <h3>With the Windows launcher</h3>
 <ol>
 <li>Download <code>ForeverMultibox-v&lt;version&gt;.zip</code> from <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">GitHub releases</a> (under Assets). It includes the add-on and the launcher.</li>
@@ -196,18 +197,22 @@
 </ol>
 </div>
 </div>
-<div class="after-keys" style="padding-top:30px">
+<div class="after-keys">
 <p class="reveal">Then play: on each follower, use its actual <strong>Follow</strong> button. For a fight, use the actual attack key in each window in turn (on a new setup usually <kbd>1</kbd>), and watch your team fight.</p>
 <p class="reveal">The full walkthrough is in <a href="guide.html">How to multibox in WoW Forever</a>. Questions? See the <a href="faq.html">FAQ</a> or ask in our <a href="https://discord.gg/JSmUMFfzJY">Discord</a>.</p>
 </div>
-<div class="get-end"><a class="btn" href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">Download 1.83.1: add-on + Windows launcher</a></div>
+<div class="btns get-end">
+<a class="btn" href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">Download 1.83.1: add-on + Windows launcher</a>
+<a class="btn alt" href="https://www.curseforge.com/wow/addons/forever-multibox">Add-on only on CurseForge</a>
+<a class="btn alt" href="https://addons.wago.io/addons/forever-multibox">Add-on only on Wago</a>
+</div>
 </div>
 </section>
 
-<section class="chapter colophon" aria-labelledby="follow">
+<section class="chapter colophon snap" aria-labelledby="follow">
 <div class="wrap">
 <img class="seal reveal" src="assets/img/crest-192.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-<h2 id="follow">Follow us</h2>
+<h2 id="follow">Follow <span class="acc">us</span></h2>
 <p>New videos, releases and help, all in one place. Pick where you like to watch or chat.</p>
 <div class="follow">
 <a class="btn alt" href="https://www.youtube.com/@ForeverMultibox">YouTube</a>
@@ -220,7 +225,6 @@
 <a class="btn alt" href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">GitHub releases</a>
 </div>
 <div class="free reveal">
-<svg class="ink" viewBox="0 0 600 22" aria-hidden="true"><use href="#rule"/></svg>
 <h2>Free, with no catch</h2>
 <p>No paid version, nothing locked, no ads, no tracking. The add-on and the launcher never send anything about your play to us.</p>
 </div>
