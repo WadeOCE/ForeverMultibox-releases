@@ -129,8 +129,9 @@
   window.addEventListener("keydown", function () { dir = 0; });
   document.addEventListener("click", function () { dir = 0; });
   window.addEventListener("hashchange", function () { dir = 0; });
-  if ("onscrollend" in window) window.addEventListener("scrollend", settle);
-  else window.addEventListener("scroll", function () { clearTimeout(endTimer); endTimer = setTimeout(settle, 180); }, { passive: true });
+  /* glide switched off 19 Dec: Jess felt the extra scroll after his own as weird. Scrolling goes exactly where the wheel takes it. */
+  if (false) window.addEventListener("scrollend", settle);
+
 
   /* ember particles: 36 on desktop, 14 on phones, DPR <= 1.5, paused when off screen, hidden tab or reduced motion */
   var cv = document.getElementById("embers");
