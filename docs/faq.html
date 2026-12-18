@@ -3,59 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ - Forever Multibox</title>
-<meta name="description" content="Questions people ask about Forever Multibox before and after they install.">
-<meta name="robots" content="noindex">
-<style>
-:root{--black:#14100D;--stone:#261F19;--ash:#1E1813;--gold:#E2BA5C;--pale:#FFE2A0;--deep:#8C6A2E;--ember:#FF6A1A;--red:#9C1E14;--parch:#E8DCC0;--dim:#9E927A;--faint:#80755F;--good:#8CC878}
-*{box-sizing:border-box}
-html{background:var(--black);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;color:var(--parch);font:17px/1.6 "Segoe UI",Arial,sans-serif;background:var(--black)}
-img{max-width:100%;height:auto}
-a{color:var(--pale)}
-a:hover{color:var(--gold)}
-header{background:var(--stone);border-bottom:1px solid var(--deep)}
-.bar{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:48px;height:48px}
-.brand span{font:bold 20px "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:var(--parch);text-decoration:none;font-size:15px}
-nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
-main{max-width:960px;margin:0 auto;padding:28px 20px 40px;overflow-wrap:break-word}
-h1,h2,h3{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--gold);line-height:1.25}
-h1{font-size:38px;margin:.3em 0 .4em}
-h2{font-size:26px;margin-top:1.6em;border-bottom:1px solid var(--deep);padding-bottom:4px}
-h3{font-size:20px;color:var(--pale)}
-.lead{font-size:20px}
-.card{background:var(--ash);border:1px solid var(--deep);border-radius:6px;padding:16px 20px;margin:16px 0}
-.card h3{margin-top:0}
-.rule{border-left:4px solid var(--red);background:var(--stone);padding:12px 18px;margin:16px 0}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-.btn{display:inline-block;padding:10px 18px;border-radius:4px;background:var(--red);color:var(--pale);text-decoration:none;font-weight:600;border:1px solid var(--gold)}
-.btn.alt{background:var(--stone)}
-.btn:hover{background:#74140E;color:var(--pale)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--gold);background:var(--stone);color:var(--parch)}
-blockquote cite{display:block;margin-top:6px;font-size:14px;color:var(--dim);font-style:normal}
-.src{overflow-wrap:anywhere;word-break:break-word}
-code,kbd{font-family:Consolas,monospace;background:var(--stone);color:var(--pale);padding:1px 5px;border-radius:3px;font-size:.92em;overflow-wrap:anywhere;word-break:break-word}
-.soon{display:inline-block;font-size:13px;line-height:1.4;padding:0 6px;border:1px solid var(--ember);color:var(--ember);border-radius:3px;vertical-align:middle;white-space:nowrap}
-table{border-collapse:collapse;width:100%;margin:12px 0}
-th,td{border:1px solid var(--deep);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--stone);color:var(--gold)}
-.dim{color:var(--dim)}
-footer{border-top:1px solid var(--deep);background:var(--stone);color:var(--dim);font-size:14px}
-footer .bar{display:block}
-footer p{margin:6px 0}
-@media (max-width:480px){body{font-size:16px}h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}.lead{font-size:18px}main{padding:20px 16px 32px}.bar{padding:10px 16px;gap:10px}nav{margin-left:0;gap:6px 14px}.card{padding:12px 14px}th,td{padding:6px 7px}.btn{flex:1 1 100%;text-align:center}}
-</style>
+<title>Forever Multibox FAQ: multiboxing in WoW Forever</title>
+<meta name="description" content="Answers about Forever Multibox: is it free, is multiboxing allowed, how many accounts you need, do you need the launcher, Strict mode, updates and bug reports.">
+<link rel="canonical" href="https://wadeoce.github.io/ForeverMultibox-releases/faq.html">
+<link rel="icon" type="image/png" href="assets/crest-128.png">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forever Multibox">
+<meta property="og:title" content="Forever Multibox FAQ">
+<meta property="og:description" content="The questions people ask before and after they install Forever Multibox.">
+<meta property="og:url" content="https://wadeoce.github.io/ForeverMultibox-releases/faq.html">
+<meta property="og:image" content="https://wadeoce.github.io/ForeverMultibox-releases/assets/crest-256.png">
+<meta property="og:image:alt" content="Forever Multibox crest">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Forever Multibox FAQ">
+<meta name="twitter:description" content="The questions people ask before and after they install Forever Multibox.">
+<meta name="twitter:image" content="https://wadeoce.github.io/ForeverMultibox-releases/assets/crest-256.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. No paid version, nothing locked, no ads. Each WoW account needs its own game time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is multiboxing allowed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Blizzard says playing several accounts at once is not against its licence agreement, and bans broadcasting and tools that \"automate or streamline\" multiboxing. We can't promise any setup is allowed; it is your call. See Is it allowed? for Blizzard's own words, with dates and sources."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many accounts do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One WoW game account per game window, each with its own game time. A team of 3 needs 3 accounts. They can all be on one Battle.net login."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many characters can I play?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2 to 5: a leader plus 1 to 4 followers. Start with 2: it's the cheapest and the quickest to learn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I download it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose one. Add-on with the optional Windows launcher: ForeverMultibox-v<version>.zip from GitHub releases. Add-on only: CurseForge or Wago. Both can make a team."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need the launcher?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Since 1.83 the add-on makes a team on its own. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Windows warn about the launcher?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It isn't code-signed yet, so SmartScreen or your antivirus may warn about it. Each release lists SHA-256 checksums so you can check the file is the one we published. A matching checksum doesn't prove a file is harmless. Only download it from our GitHub releases page. If you're not comfortable running it, don't."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with my bar add-on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bartender4 is recommended but not needed. ElvUI and Dominos support is coming; they haven't been tested yet. Use one bar add-on at a time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it track me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The add-on and launcher send nothing about your play to us. A bug report only leaves your PC if you paste it somewhere yourself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does one key press control all my characters?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. One key press = one action in one window, with no broadcasting. Every key goes to one game window, and that character does one thing. You switch windows yourself."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Strict mode?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A switch that turns off every small helper that acts without a key press (hub > Settings, or /fmb strict on); the launcher has its own. It is on for a new install, and the first-time setup asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my followers roll on loot or take quests by themselves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Loot rolls (Need, Greed or Pass), shared quests and a choice of quest reward always wait for your own click. With Strict mode off, a follower takes or hands in a quest only after you press interact on the quest giver in that window. These helpers do nothing while anyone in your group isn't one of your characters."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make a team without the launcher?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Group your characters with /invite, press Make this group my team in the hub (or /fmb maketeam) in one window of each account, then Reload UI. On your first login a small First-time setup window shows these steps; /fmb guide opens it again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are Window keys?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. Use F6-F10 or Use F1-F5 sets them in one click. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get my old bars back?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes: /fmb bars restore in each character."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Something's broken. What do I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Type /fmb bug in the game. The report replaces the character names the add-on knows with <name>, but check it before you share it. Paste it into a private note, remove anything you want to keep private, then share the edited copy in our Discord. Can't open the report? Tell us where you downloaded the add-on, what you tried and what happened."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I update?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Close the game and the launcher, then update the same way you installed: your add-on manager, or the new ZIP from GitHub releases. Keep the separate ForeverMultibox_Teams folder if you have one. Updating by hand from 1.82 or older? The module files are now FMB_*.lua; you can delete old DMB_*.lua files from Interface\\AddOns\\ForeverMultibox."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which version do I have?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Type /fmb about in the game. In the launcher: Help > About Forever Multibox."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this made by Blizzard?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Forever Multibox is fan-made. It is not made by, endorsed by or affiliated with Blizzard Entertainment."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header><div class="bar">
 <a class="brand" href="index.html"><img src="assets/crest-128.png" alt="Forever Multibox crest" width="48" height="48"><span>Forever Multibox</span></a>
 <nav>
 <a href="index.html">Home</a>
+<a href="index.html#watch">Videos</a>
 <a href="guide.html">How to multibox</a>
 <a href="allowed.html">Is it allowed?</a>
 <a href="faq.html" aria-current="page">FAQ</a>
@@ -65,7 +195,7 @@ footer p{margin:6px 0}
 <main>
 <h1>FAQ</h1>
 <p class="lead">The questions people ask before and after they install.</p>
-<p class="dim">Answers are for 1.82-beta, the current public version. Parts marked <span class="soon">Coming in 1.83</span> are not released yet.</p>
+<p class="dim">Answers are for 1.83.1 (18 Dec 2026), the current public version.</p>
 
 <h2>Before you install</h2>
 <h3>Is it free?</h3>
@@ -77,9 +207,9 @@ footer p{margin:6px 0}
 <h3>How many characters can I play?</h3>
 <p>2 to 5: a leader plus 1 to 4 followers. Start with 2: it's the cheapest and the quickest to learn.</p>
 <h3>Where do I download it?</h3>
-<p>In 1.82-beta you need the Windows launcher to make a team, so start with the add-on + launcher: <code>ForeverMultibox-v&lt;version&gt;.zip</code> from <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">GitHub releases</a>. Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> or <a href="https://addons.wago.io/addons/forever-multibox">Wago</a> (in 1.82-beta it can't make a team on its own; <span class="soon">Coming in 1.83</span> it can). Choose one.</p>
+<p>Choose one. Add-on with the optional Windows launcher: <code>ForeverMultibox-v&lt;version&gt;.zip</code> from <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">GitHub releases</a>. Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> or <a href="https://addons.wago.io/addons/forever-multibox">Wago</a>. Both can make a team.</p>
 <h3>Do I need the launcher?</h3>
-<p>In 1.82-beta, yes: the launcher is how you create a team. <span class="soon">Coming in 1.83</span> the add-on can create a team on its own, and the launcher becomes an optional extra for the Next window key, window layouts, saved login and backups.</p>
+<p>No. Since 1.83 the add-on makes a team on its own. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups.</p>
 <h3>Why does Windows warn about the launcher?</h3>
 <p>It isn't code-signed yet, so SmartScreen or your antivirus may warn about it. Each release lists SHA-256 checksums so you can check the file is the one we published. A matching checksum doesn't prove a file is harmless. Only download it from our GitHub releases page. If you're not comfortable running it, don't.</p>
 <h3>Does it work with my bar add-on?</h3>
@@ -91,20 +221,22 @@ footer p{margin:6px 0}
 <h3>Does one key press control all my characters?</h3>
 <p>No. One key press = one action in one window, with no broadcasting. Every key goes to one game window, and that character does one thing. You switch windows yourself.</p>
 <h3>What is Strict mode?</h3>
-<p>A switch that turns off every small helper that acts without a key press (hub &gt; Settings, or <code>/fmb strict on</code>); the launcher has its own. In 1.82-beta it is off until you switch it on or pick Hands-on (Strict mode) in the setup. <span class="soon">Coming in 1.83</span> it is on for a new install.</p>
+<p>A switch that turns off every small helper that acts without a key press (hub &gt; Settings, or <code>/fmb strict on</code>); the launcher has its own. It is on for a new install, and the first-time setup asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot.</p>
 <h3>Will my followers roll on loot or take quests by themselves?</h3>
-<p>In 1.82-beta they can, if those helpers are on (the Recommended setup turns them on). Switch them off in hub &gt; Settings, or use Strict mode. <span class="soon">Coming in 1.83</span> loot rolls always wait for your click, a follower takes or hands in a quest only after you press interact on the quest giver in that window, and these helpers do nothing while anyone in your group isn't one of your characters.</p>
+<p>No. Loot rolls (Need, Greed or Pass), shared quests and a choice of quest reward always wait for your own click. With Strict mode off, a follower takes or hands in a quest only after you press interact on the quest giver in that window. These helpers do nothing while anyone in your group isn't one of your characters.</p>
 <h3>How do I make a team without the launcher?</h3>
-<p><span class="soon">Coming in 1.83</span> Group your characters with <code>/invite</code>, press <strong>Make this group my team</strong> in the hub (or <code>/fmb maketeam</code>) in one window of each account, then Reload UI. In 1.82-beta you need the launcher to create a team.</p>
+<p>Group your characters with <code>/invite</code>, press <strong>Make this group my team</strong> in the hub (or <code>/fmb maketeam</code>) in one window of each account, then Reload UI. On your first login a small First-time setup window shows these steps; <code>/fmb guide</code> opens it again.</p>
+<h3>What are Window keys?</h3>
+<p>A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. <strong>Use F6-F10</strong> or <strong>Use F1-F5</strong> sets them in one click. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front.</p>
 <h3>Can I get my old bars back?</h3>
 <p>Yes: <code>/fmb bars restore</code> in each character.</p>
 
 <h2>Help</h2>
 <h3>Something's broken. What do I do?</h3>
-<p>Type <code>/fmb bug</code> in the game. The report is read-only and can still include character names. Paste it into a private note, remove anything you want to keep private, then share the edited copy in our <a href="https://discord.gg/JSmUMFfzJY">Discord</a>.</p>
+<p>Type <code>/fmb bug</code> in the game. The report replaces the character names the add-on knows with <code>&lt;name&gt;</code>, but check it before you share it. Paste it into a private note, remove anything you want to keep private, then share the edited copy in our <a href="https://discord.gg/JSmUMFfzJY">Discord</a>.</p>
 <p>Can't open the report? Tell us where you downloaded the add-on, what you tried and what happened.</p>
 <h3>How do I update?</h3>
-<p>Close the game and the launcher, then update the same way you installed: your add-on manager, or the new ZIP from GitHub releases. Keep the separate <code>ForeverMultibox_Teams</code> folder if you have one.</p>
+<p>Close the game and the launcher, then update the same way you installed: your add-on manager, or the new ZIP from GitHub releases. Keep the separate <code>ForeverMultibox_Teams</code> folder if you have one. Updating by hand from 1.82 or older? The module files are now <code>FMB_*.lua</code>; you can delete old <code>DMB_*.lua</code> files from <code>Interface\AddOns\ForeverMultibox</code>.</p>
 <h3>Which version do I have?</h3>
 <p>Type <code>/fmb about</code> in the game. In the launcher: Help &gt; About Forever Multibox.</p>
 <h3>Is this made by Blizzard?</h3>
@@ -113,7 +245,7 @@ footer p{margin:6px 0}
 <footer><div class="bar">
 <p><strong>Fan-made. Not affiliated with Blizzard Entertainment.</strong> Free.</p>
 <p>Forever Multibox is not made by, endorsed by or affiliated with Blizzard Entertainment. Read Blizzard's rules on multiboxing yourself; you use it at your own risk.</p>
-<p>Help and bug reports: <a href="https://discord.gg/JSmUMFfzJY">Discord</a><br>Add-on with the Windows launcher (needed to make a team in 1.82-beta): <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases">GitHub releases</a><br>Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> · <a href="https://addons.wago.io/addons/forever-multibox">Wago</a></p>
+<p>Help and bug reports: <a href="https://discord.gg/JSmUMFfzJY">Discord</a><br>Add-on + optional Windows launcher: <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">GitHub releases</a><br>Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> · <a href="https://addons.wago.io/addons/forever-multibox">Wago</a><br>Follow: <a href="https://www.youtube.com/@ForeverMultibox">YouTube</a> · <a href="https://discord.gg/JSmUMFfzJY">Discord</a><!-- INSTAGRAM SLOT --> · <a href="https://github.com/WadeOCE/ForeverMultibox-releases">GitHub</a></p>
 <p>This site has no trackers, no cookies and no analytics.</p>
 </div></footer>
 </body>

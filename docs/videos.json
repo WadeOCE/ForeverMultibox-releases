@@ -1,0 +1,21 @@
+{
+  "channel": "https://www.youtube.com/@ForeverMultibox",
+  "note": "Newest first. One line per video. kind is short or long. The home page shows the first 9. See SITE-UPDATING.md.",
+  "videos": [
+    { "id": "6xuD_jby1rY", "kind": "short", "date": "2026-12-18", "title": "Mum still reckons we're identical" },
+    { "id": "jFae9Br3tr8", "kind": "long",  "date": "2026-12-18", "title": "Both these paladins are me: level 2 to 5 in one arvo" },
+    { "id": "25IsFsyAG-M", "kind": "short", "date": "2026-12-18", "title": "Both these paladins are me" },
+    { "id": "Z33UMQDi7LQ", "kind": "short", "date": "2026-12-18", "title": "The follower's view of every fight" },
+    { "id": "0QY4u2ZP1BA", "kind": "short", "date": "2026-12-18", "title": "Which character gets the upgrade?" },
+    { "id": "pnfhkDasG2w", "kind": "short", "date": "2026-12-18", "title": "My mage found Polymorph: Odd Melon" },
+    { "id": "BLZE30ajLJQ", "kind": "short", "date": "2026-12-17", "title": "Level 20 in the middle of a murloc fight" },
+    { "id": "9EVRpAfBBf8", "kind": "short", "date": "2026-12-17", "title": "Where's my team panel?" },
+    { "id": "Xz9uA50DxAA", "kind": "short", "date": "2026-12-16", "title": "Same family, very different brain cells (part 2)" },
+    { "id": "J4CVGr0peB8", "kind": "short", "date": "2026-12-16", "title": "Stonewatch Tower gets us again" },
+    { "id": "ww5lxHWUK4A", "kind": "short", "date": "2026-12-15", "title": "Mum said we were identical" },
+    { "id": "HDztFjEL3_w", "kind": "short", "date": "2026-12-14", "title": "Same family, very different brain cells" },
+    { "id": "iYIs6LODwk0", "kind": "short", "date": "2026-12-14", "title": "One pull wiped my whole team of 5" },
+    { "id": "AHltU3bZoMY", "kind": "short", "date": "2026-12-14", "title": "Teams of 2 to 5: window layouts" },
+    { "id": "WvV_FLe-AE0", "kind": "short", "date": "2026-12-13", "title": "Day one: 5 brand-new characters, 1 player" }
+  ]
+}
