@@ -1,7 +1,7 @@
 /* Forever Multibox site. Plain CSS, no build step, no web fonts.
    Look: painted backdrops, bold clean headings with a gold accent, orange pill buttons, glassy cards.
    Motion lives inside (prefers-reduced-motion:no-preference); without JS or with reduced motion
-   every section is a plain, fully lit page in the same order, with no scroll snapping.
+   every section is a plain, fully lit page in the same order, with no scroll glide.
    backdrop-filter is only used on small things (the top bar, labels, the rule pill).
    Art slots: assets/art/bg-*.webp (replace the file, keep the name; see tools/make_images.py). */
 :root{
@@ -162,7 +162,7 @@ blockquote cite{display:block;margin-top:6px;font-size:14px;color:var(--dim);fon
    Desktop with motion: .story.live pins the stage for a short track; each step needs a small scroll. */
 .story{position:relative;isolation:isolate;background:var(--black)}
 .story > .band-bg img{opacity:.8;filter:none}
-.marks{display:none}
+
 .pin{position:relative;display:grid;grid-template-columns:minmax(280px,4.2fr) minmax(0,7.8fr);gap:clamp(24px,4vw,60px);align-items:center;max-width:1320px;margin:0 auto;
   padding:40px clamp(16px,4vw,48px) 56px}
 .copycol h2{font-size:clamp(30px,3.3vw,48px);line-height:1.04;letter-spacing:-.03em;margin:0 0 22px}
@@ -310,10 +310,8 @@ main.page li{margin:.3em 0}
 /* =================== MOTION (only without a reduced-motion preference) =================== */
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  /* home only: one flick glides to the next section start. "proximity" only snaps when you stop
-     near a start, and any section taller than the screen can be stopped anywhere inside. */
-  html.home{scroll-snap-type:y proximity}
-  .home .snap{scroll-snap-align:start}
+  /* home only: no CSS scroll-snap. Chrome's "proximity" snap pulled small wheel/trackpad scrolls back
+     to the section start (a trap). home.js glides forward only, in the direction you scrolled. */
   .btn:hover,.top .cta:hover{transform:translateY(-2px)}
   .vid:hover{transform:translateY(-4px)}.vid:hover img{transform:scale(1.05)}
   .gallery figure:hover img{transform:scale(1.05)}
@@ -331,17 +329,6 @@ main.page li{margin:.3em 0}
   /* pinned story (desktop): 190svh in all, so 0.9 of a screen of scrolling walks all six steps */
   .story.live{height:190vh;height:190svh}
   .story.live .pin{position:sticky;top:0;height:100vh;height:100svh;padding-top:calc(var(--bar) + 16px);padding-bottom:20px}
-  /* one snap point per step (each 15svh apart), so a small flick moves one step. They sit var(--bar)
-     lower to cancel the bar's scroll-padding, so the pinned stage lines up with the top of the screen. */
-  .home .story.live{scroll-snap-align:none}
-  .story.live .marks{display:block;position:absolute;inset:0;pointer-events:none}
-  .story.live .marks i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
-  .story.live .marks i:nth-child(1){top:var(--bar)}
-  .story.live .marks i:nth-child(2){top:calc(var(--bar) + 20vh);top:calc(var(--bar) + 20svh)}
-  .story.live .marks i:nth-child(3){top:calc(var(--bar) + 35vh);top:calc(var(--bar) + 35svh)}
-  .story.live .marks i:nth-child(4){top:calc(var(--bar) + 50vh);top:calc(var(--bar) + 50svh)}
-  .story.live .marks i:nth-child(5){top:calc(var(--bar) + 65vh);top:calc(var(--bar) + 65svh)}
-  .story.live .marks i:nth-child(6){top:calc(var(--bar) + 80vh);top:calc(var(--bar) + 80svh)}
   .story.live .steps{min-height:12.5em}
   .story.live .step{position:absolute;inset:0 0 auto;margin:0;opacity:0;transform:translateY(18px);visibility:hidden;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
   .story.live .step.on{opacity:1;transform:none;visibility:visible;transition:opacity .4s var(--ease),transform .4s var(--ease)}

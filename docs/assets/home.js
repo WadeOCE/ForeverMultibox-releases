@@ -87,6 +87,51 @@
     frame();
   }
 
+  /* forward glide (replaces CSS scroll-snap, which pulled small scrolls back): when a wheel or touch
+     scroll stops a little short of the next section start, or of the next story step on desktop,
+     glide on to it. Only in the direction the visitor scrolled, never backwards, never by itself,
+     never after keyboard, find-in-page or link jumps, and never with reduced motion. */
+  var sections = document.querySelectorAll(".snap");
+  var dir = 0, lastInput = 0, gliding = false, endTimer = 0, touchY = null;
+  function targets() {
+    var y = window.scrollY, bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var list = [];
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + y;
+      list.push(sections[i] === story && mode === "pin" ? top : Math.max(0, top - bar));
+    }
+    if (mode === "pin") {
+      var r = story.getBoundingClientRect(), span = r.height - window.innerHeight, st = r.top + y;
+      for (var j = 1; j < steps.length; j++) list.push(Math.ceil(st + span * j / steps.length) + 1);
+    }
+    return list;
+  }
+  function settle() {
+    endTimer = 0;
+    if (gliding) { gliding = false; return; }
+    if (reduce.matches || !dir || Date.now() - lastInput > 1200) return;
+    var y = window.scrollY, reach = window.innerHeight * 0.35, best = null, t = targets();
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    for (var i = 0; i < t.length; i++) {
+      var d = (t[i] - y) * dir;
+      if (d > 2 && d <= reach && t[i] <= max && (best === null || d < (best - y) * dir)) best = t[i];
+    }
+    dir = 0;
+    if (best !== null) { gliding = true; window.scrollTo({ top: best, behavior: "smooth" }); }
+  }
+  function input(d) { if (d) { dir = d > 0 ? 1 : -1; lastInput = Date.now(); gliding = false; } }
+  window.addEventListener("wheel", function (e) { input(e.deltaY); }, { passive: true });
+  window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (touchY === null) return;
+    input(touchY - e.touches[0].clientY); touchY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener("keydown", function () { dir = 0; });
+  document.addEventListener("click", function () { dir = 0; });
+  window.addEventListener("hashchange", function () { dir = 0; });
+  if ("onscrollend" in window) window.addEventListener("scrollend", settle);
+  else window.addEventListener("scroll", function () { clearTimeout(endTimer); endTimer = setTimeout(settle, 180); }, { passive: true });
+
   /* ember particles: 36 on desktop, 14 on phones, DPR <= 1.5, paused when off screen, hidden tab or reduced motion */
   var cv = document.getElementById("embers");
   var ctx = cv && cv.getContext && cv.getContext("2d");

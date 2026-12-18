@@ -35,8 +35,10 @@ py tools/make_images.py
   names (crop them out), no Blizzard logos, and never clip 12 (another player's nameplate).
 - The home page motion (hero tilt, the short pinned story on desktop / lit-up step cards on phones, embers)
   is in `assets/home.js`; reveals and the top bar in
-  `assets/site.js`. The home page snaps gently to section starts (CSS scroll-snap, proximity); nothing
-  scrolls by itself. With "reduce motion" switched on, or without JavaScript, every page is a plain page
+  `assets/site.js`. When a mouse-wheel or touch scroll on the home page stops a little short of the next
+  section start (or the next story step on desktop), `home.js` glides forward to it, only in the
+  direction you scrolled and never back. Do not use CSS scroll-snap here: Chrome's "proximity" snap
+  pulled small scrolls back to the section start. Nothing scrolls by itself. With "reduce motion" switched on, or without JavaScript, every page is a plain page
   with the same text in the same order.
 
 ## Add a new video (one line)
