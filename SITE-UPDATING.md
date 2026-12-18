@@ -54,7 +54,7 @@ Not on the site yet (not approved): Ko-fi, TikTok.
 
 ## Moving to forevermultibox.com (prepared, not applied)
 
-Buying the domain is Jess's step. Do these in order; the site keeps working on the github.io address the
+Buying the domain is the owner's step. Do these in order; the site keeps working on the github.io address the
 whole time, and GitHub redirects the old address to the new one once the domain is live.
 
 **1. Verify the domain on GitHub first** (stops anyone else from using it on GitHub Pages).
