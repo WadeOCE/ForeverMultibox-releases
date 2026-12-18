@@ -3,7 +3,7 @@
 import sys, re, json, html, pathlib
 from html.parser import HTMLParser
 p = pathlib.Path(sys.argv[1]); s = p.read_text(encoding="utf-8")
-main = s[s.index("<main>"):s.index("</main>")]
+main = s[re.search(r"<main[ >]", s).start():s.index("</main>")]
 class P(HTMLParser):
     def __init__(s):
         super().__init__(); s.items=[]; s.cur=None; s.tag=None; s.buf=""

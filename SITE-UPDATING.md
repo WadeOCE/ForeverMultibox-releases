@@ -13,6 +13,30 @@ py tools/check_site.py docs
 It checks every local link and `#anchor`, that each page is well-formed, that `videos.json` and every
 JSON-LD block parse, and that the FAQ's JSON-LD matches the visible questions and answers.
 
+It also fails if any file in `docs/assets` is over 300 KB, or if everything the home page can load from
+the site (all image sizes counted) is over 2.5 MB.
+
+## Pictures and painted backgrounds
+
+Everything in `docs/assets/art` and `docs/assets/img` is made by one script from the sources on the owner's
+PC (paintings, brand crest, gameplay clips):
+
+```
+py tools/make_images.py
+```
+
+- The four painted backgrounds are fixed "slots": `art/bg-ridge.webp` (top of every page), `bg-forge`
+  (the "one key press" story), `bg-road` ("What it does") and `bg-tavern` ("Start today"), each with an
+  `-800` phone size. To change a painting, replace the PNG in the source folder named at the top of the
+  script and run it again: no page needs editing. If a painting is missing the script builds the slot from
+  a blurred gameplay still instead.
+- `art/og.jpg` is the share picture (1200 x 630) used by every page.
+- Gameplay stills: only our own team. No login screen or account email, no chat lines with other players'
+  names (crop them out), no Blizzard logos, and never clip 12 (another player's nameplate).
+- The home page motion (hero, pinned story, embers) is in `assets/home.js`; reveals and the top bar in
+  `assets/site.js`. With "reduce motion" switched on, or without JavaScript, every page is a plain page
+  with the same text in the same order.
+
 ## Add a new video (one line)
 
 Open `docs/videos.json` and add one line at the **top** of the `videos` list (newest first):

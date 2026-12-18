@@ -1,5 +1,6 @@
-# Checks the website in docs/: local links and #anchors exist, HTML tags are balanced,
-# videos.json and every JSON-LD block parse, and the FAQ JSON-LD matches the visible text.
+# Checks the website in docs/: local links (href, src, srcset, CSS url()) and #anchors exist, HTML tags are
+# balanced, videos.json and every JSON-LD block parse, the FAQ JSON-LD matches the visible text, no file in
+# docs/assets is over 300 KB, and everything the home page can load from this site adds up to under 2.5 MB.
 # Usage: py tools/check_site.py docs
 import json, re, sys, pathlib, subprocess
 from html.parser import HTMLParser
@@ -21,6 +22,10 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         for k in ("href", "src"):
             if a.get(k) is not None: self.links.append((tag, a[k]))
+        for k in ("srcset", "imagesrcset"):
+            if a.get(k):
+                for part in a[k].split(","):
+                    if part.strip(): self.links.append((tag, part.strip().split()[0]))
         if tag == "link" and a.get("rel") == "canonical": self.canon = a.get("href")
         if tag == "script" and a.get("type") == "application/ld+json": self._ld = ""
         if tag not in VOID: self.stack.append((tag, self.getpos()))
@@ -68,6 +73,37 @@ for name, p in pages.items():
             tp = pages.get(target)
             if tp is None or u.fragment not in tp.ids: errors.append(f"{name}: missing anchor {target}#{u.fragment}")
 
+# CSS: every local url() must exist
+css_refs = {}
+for css in ROOT.rglob("*.css"):
+    refs = []
+    for u in re.findall(r"url\(\s*['\"]?([^'\")]+)", re.sub(r"url\(\"data:[^\"]*\"\)", "", css.read_text(encoding="utf-8"))):
+        if u.startswith(("data:", "http:", "https:", "#")): continue
+        t = (css.parent / u).resolve()
+        if not t.exists(): errors.append(f"{css.relative_to(ROOT)}: missing file {u}")
+        else: refs.append(t)
+    css_refs[css.resolve()] = refs
+
+# sizes: each asset under 300 KB; the home page (HTML + everything local it can load, every srcset
+# size counted) under 2.5 MB
+for f in (ROOT / "assets").rglob("*"):
+    if f.is_file() and f.stat().st_size > 300 * 1024:
+        errors.append(f"{f.relative_to(ROOT)}: {f.stat().st_size // 1024} KB, over the 300 KB limit")
+home = pages.get("index.html")
+if home:
+    files = {(ROOT / "index.html").resolve()}
+    for tag, url in home.links:
+        u = urlsplit(url)
+        if u.scheme or not u.path or u.path.endswith(".html"): continue
+        t = (ROOT / unquote(u.path)).resolve()
+        if t.exists():
+            files.add(t)
+            files.update(css_refs.get(t, []))
+    if (ROOT / "videos.json").exists(): files.add((ROOT / "videos.json").resolve())
+    total = sum(f.stat().st_size for f in files)
+    if total > 2.5 * 1024 * 1024: errors.append(f"index.html: home page loads {total // 1024} KB, over 2.5 MB")
+    home_kb = total // 1024
+
 try:
     v = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
     seen = set()
@@ -101,5 +137,5 @@ if faq.exists():
     if tmp.read_text(encoding="utf-8") != faq.read_text(encoding="utf-8"):
         errors.append("faq.html: FAQ JSON-LD is out of date; run py tools/faq_jsonld.py docs/faq.html")
 
-print("\n".join(errors) if errors else f"OK: {len(pages)} pages, links, anchors, JSON and JSON-LD checked")
+print("\n".join(errors) if errors else f"OK: {len(pages)} pages, links, anchors, JSON and JSON-LD checked; home page {home_kb} KB from this site (every image size counted)")
 sys.exit(1 if errors else 0)
