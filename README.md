@@ -20,7 +20,7 @@ It has the add-on and the optional Windows launcher in one zip. Only want the ad
 
 **No launcher?** Log in one character per window, `/invite` your other characters, press **Make this group my team** in the hub (or type `/fmb maketeam`) and Reload UI.
 
-Windows may warn you the first time, because the launcher isn't code-signed yet. Click **More info > Run anyway**. Each release lists SHA256 checksums so you can check the file.
+Check the zip before you unzip it. Each release lists its SHA256 checksum. In PowerShell, run `Get-FileHash .\ForeverMultibox-v<version>.zip` (or in Command Prompt, `certutil -hashfile ForeverMultibox-v<version>.zip SHA256`) and compare. If it doesn't match, stop: delete the file and don't run it. A match only means your file is the one we published and arrived intact; it doesn't prove the file is safe. The launcher isn't code-signed yet, so Windows may warn you about it; whether to run it after checking is your choice. Rather not run an unsigned program? Use the add-on on its own from CurseForge or Wago: it works without the launcher.
 
 **Updating:** close the game and the launcher, then unzip the new version over the old one. Your teams and settings are kept.
 
