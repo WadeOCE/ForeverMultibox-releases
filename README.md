@@ -6,6 +6,8 @@ The add-on sets up bars, keys, follow, invites and loot on every character, and 
 
 **Website, videos and help:** https://forevermultibox.com/
 
+**New here?** Watch the 3-minute video: [How to set up a multibox team](https://www.youtube.com/watch?v=bsBhlrmOOnc)
+
 ## Download
 
 **[Get the latest release](../../releases/latest)** and download the `ForeverMultibox-v<version>.zip` file under Assets.

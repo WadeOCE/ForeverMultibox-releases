@@ -2,8 +2,8 @@
   "channel": "https://www.youtube.com/@ForeverMultibox",
   "note": "Newest first. One line per video. kind is short or long. The home page shows the first 9. See SITE-UPDATING.md.",
   "videos": [
+    { "id": "bsBhlrmOOnc", "kind": "long",  "date": "2026-12-27", "title": "How to set up a multibox team (2 to 5 characters)" },
     { "id": "6xuD_jby1rY", "kind": "short", "date": "2026-12-18", "title": "Mum still reckons we're identical" },
-    { "id": "jFae9Br3tr8", "kind": "long",  "date": "2026-12-18", "title": "Both these paladins are me: level 2 to 5 in one arvo" },
     { "id": "25IsFsyAG-M", "kind": "short", "date": "2026-12-18", "title": "Both these paladins are me" },
     { "id": "Z33UMQDi7LQ", "kind": "short", "date": "2026-12-18", "title": "The follower's view of every fight" },
     { "id": "0QY4u2ZP1BA", "kind": "short", "date": "2026-12-18", "title": "Which character gets the upgrade?" },
