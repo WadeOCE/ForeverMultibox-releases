@@ -1,6 +1,6 @@
 {
   "channel": "https://www.youtube.com/@ForeverMultibox",
-  "note": "Newest first. One line per video. kind is short or long. The home page shows the first 9. See SITE-UPDATING.md.",
+  "note": "Newest first. One line per video. kind is short or long. The home page shows the newest long video and four picked Shorts (data-picks in index.html). See SITE-UPDATING.md.",
   "videos": [
     { "id": "DWViueg4UMk", "kind": "short", "date": "2026-12-28", "title": "Nobody noticed the healer was dead" },
     { "id": "Sxs8atTqCUw", "kind": "short", "date": "2026-12-28", "title": "He made the big entrance. Then he looked down." },

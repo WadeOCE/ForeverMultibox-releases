@@ -127,8 +127,8 @@ code,kbd{font-family:Consolas,monospace;font-size:.88em;background:rgba(255,226,
 
 /* hero text */
 .hero-inner{position:absolute;z-index:4;left:var(--pad);bottom:clamp(104px,15vh,150px);width:min(600px,calc(100% - var(--pad)*2))}
-.caps{display:grid}
-.cap{grid-area:1/1;align-self:end;visibility:hidden;transition:visibility 0s linear .5s}
+.caps{display:grid;grid-template-columns:minmax(0,1fr)}
+.cap{grid-area:1/1;min-width:0;align-self:end;visibility:hidden;transition:visibility 0s linear .5s}
 .cap.is-on{visibility:visible;transition-delay:0s}
 /* in: rise and sharpen, one line after another. out: fade and soften in place, then reset below unseen */
 .cap>*{opacity:0;transform:translateY(20px);filter:blur(6px);transition:opacity .45s var(--ease),filter .45s var(--ease),transform 0s linear .5s}
@@ -355,6 +355,17 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);lin
   .qs summary{font-size:16.5px;padding:18px 2px}
   .brand span{font-size:15px}
 }
+@media (max-width:800px){
+  .hero-inner .watch{margin-top:4px}
+  .hero-inner .watch a{display:inline-block;padding:10px 0;font-size:13px}
+  .hero-inner .watch+.rule-line{margin-top:0}
+}
+@media (max-width:400px){
+  .top{gap:12px}
+  .brand{gap:8px;min-width:0;letter-spacing:0}
+  .brand span{font-size:14px;white-space:normal;line-height:1.1;min-width:0}
+  .cta{padding:9px 13px;font-size:13px}
+}
 @media (max-height:700px) and (min-width:801px){
   .title{font-size:clamp(36px,4.6vw,64px)}
   .hero-inner{bottom:96px}
@@ -487,3 +498,5 @@ main.page code{white-space:normal;overflow-wrap:anywhere}
 main.page table{table-layout:auto}
 main.page td code{overflow-wrap:anywhere}
 @media (max-width:370px){.desk{max-width:226px}}
+
+.start-note{max-width:640px;margin:14px 0 18px;font-size:15.5px;line-height:1.5;text-align:left}
