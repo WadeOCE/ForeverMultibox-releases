@@ -69,7 +69,7 @@ Not on the site yet (not approved): Ko-fi, TikTok.
    JSON-LD. Every page: the version and date in the top strip.
 2. `faq.html`, `guide.html` (the "Written for" line) and `press.html` (Current version).
 3. Check every claim against the add-on's README and CHANGELOG. Never say Blizzard approved it. Keep
-   "one key press = one action in one window, no broadcasting".
+   "One key press, one window at a time." (not "= one action": some keys do two things).
 4. If you change any FAQ question or answer, rebuild its JSON-LD: `py tools/faq_jsonld.py docs/faq.html`.
 5. Update `<lastmod>` in `docs/sitemap.xml` for the pages you changed. Run the checker.
 

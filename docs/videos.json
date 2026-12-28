@@ -2,7 +2,29 @@
   "channel": "https://www.youtube.com/@ForeverMultibox",
   "note": "Newest first. One line per video. kind is short or long. The home page shows the first 9. See SITE-UPDATING.md.",
   "videos": [
+    { "id": "DWViueg4UMk", "kind": "short", "date": "2026-12-28", "title": "Nobody noticed the healer was dead" },
+    { "id": "Sxs8atTqCUw", "kind": "short", "date": "2026-12-28", "title": "He made the big entrance. Then he looked down." },
     { "id": "bsBhlrmOOnc", "kind": "long",  "date": "2026-12-27", "title": "How to set up a multibox team (2 to 5 characters)" },
+    { "id": "LleVd5BdroY", "kind": "short", "date": "2026-12-27", "title": "Never tell my team to follow me" },
+    { "id": "v3Ti2Tryly4", "kind": "short", "date": "2026-12-27", "title": "Want a different leader? One key" },
+    { "id": "4inIV3q1mes", "kind": "short", "date": "2026-12-26", "title": "My toughest warrior picked a fight with Santa" },
+    { "id": "P_qjSj-f9fY", "kind": "short", "date": "2026-12-26", "title": "We all dinged in his face" },
+    { "id": "EG3tevSlJzM", "kind": "short", "date": "2026-12-26", "title": "He ordered ONE druid" },
+    { "id": "cwP03TGudEM", "kind": "short", "date": "2026-12-26", "title": "Strong jaw. Well, loose jaw." },
+    { "id": "uQ5yj_pau8s", "kind": "short", "date": "2026-12-26", "title": "The guide told us to die. So we did." },
+    { "id": "K6khGtG7q7A", "kind": "short", "date": "2026-12-26", "title": "Why is the same blue giant in every window?" },
+    { "id": "2_fE4esutNk", "kind": "short", "date": "2026-12-25", "title": "Five characters walk into a gnoll camp" },
+    { "id": "J126UvAay-I", "kind": "short", "date": "2026-12-24", "title": "A minute of levelling, 5x" },
+    { "id": "tXNEEbID3gE", "kind": "short", "date": "2026-12-23", "title": "Two windows or five?" },
+    { "id": "jZuCXiCj7jQ", "kind": "short", "date": "2026-12-23", "title": "Back at the inn with five adventurers" },
+    { "id": "gfjbiiqa9Co", "kind": "short", "date": "2026-12-22", "title": "Duo day one. One window crashed." },
+    { "id": "xJtna1aw-74", "kind": "short", "date": "2026-12-22", "title": "Shopping for five" },
+    { "id": "VRqOV4K6_0E", "kind": "short", "date": "2026-12-21", "title": "Level 2 vs level 20" },
+    { "id": "uZiikKtQYvU", "kind": "short", "date": "2026-12-21", "title": "One player, one very neat line" },
+    { "id": "-kX0VTKUM_g", "kind": "short", "date": "2026-12-20", "title": "Who gets the loot?" },
+    { "id": "Sgt0O7sT13w", "kind": "short", "date": "2026-12-20", "title": "Trainer day in the crypt" },
+    { "id": "gJZu_EQT0tA", "kind": "short", "date": "2026-12-19", "title": "The duo's first steps" },
+    { "id": "QEkKViPEiDQ", "kind": "short", "date": "2026-12-19", "title": "Learn a new spell, and your keys update themselves" },
     { "id": "6xuD_jby1rY", "kind": "short", "date": "2026-12-18", "title": "Mum still reckons we're identical" },
     { "id": "25IsFsyAG-M", "kind": "short", "date": "2026-12-18", "title": "Both these paladins are me" },
     { "id": "Z33UMQDi7LQ", "kind": "short", "date": "2026-12-18", "title": "The follower's view of every fight" },
@@ -16,6 +38,7 @@
     { "id": "HDztFjEL3_w", "kind": "short", "date": "2026-12-14", "title": "Same family, very different brain cells" },
     { "id": "iYIs6LODwk0", "kind": "short", "date": "2026-12-14", "title": "One pull wiped my whole team of 5" },
     { "id": "AHltU3bZoMY", "kind": "short", "date": "2026-12-14", "title": "Teams of 2 to 5: window layouts" },
-    { "id": "WvV_FLe-AE0", "kind": "short", "date": "2026-12-13", "title": "Day one: 5 brand-new characters, 1 player" }
+    { "id": "WvV_FLe-AE0", "kind": "short", "date": "2026-12-13", "title": "Day one: 5 brand-new characters, 1 player" },
+    { "id": "tKcYve8eZ50", "kind": "short", "date": "2026-12-13", "title": "Level 2 for everyone" }
   ]
 }

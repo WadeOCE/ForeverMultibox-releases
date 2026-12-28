@@ -72,7 +72,7 @@
    "name": "Do I need the launcher?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Since 1.83 the add-on makes a team on its own. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups."
+    "text": "No. Since 1.83 you can make your team in the game. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "Does one key press control all my characters?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. One key press = one action in one window, with no broadcasting. Every key goes to one game window, and that character does one thing. You switch windows yourself."
+    "text": "No. A team key works only in the window you're playing. Your keys and clicks are never copied to other windows. You switch windows yourself."
    }
   },
   {
@@ -112,7 +112,7 @@
    "name": "What is Strict mode?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A switch that turns off every small helper that acts without a key press (hub > Settings, or /fmb strict on); the launcher has its own. It is on for a new install, and the launcher's setup (or, without the launcher, the leader's Start here page in the game) asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot."
+    "text": "A switch that turns off every small helper that acts without a key press (hub > Settings, or /fmb strict on); the launcher has its own. Both start on for a new install, and the launcher's setup (or, without the launcher, the leader's Start here page in the game) asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot."
    }
   },
   {
@@ -136,7 +136,15 @@
    "name": "What are Window keys?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. Use F6-F10 or Use F1-F5 sets them in one click. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front."
+    "text": "A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. Use F6-F10 or Use F1-F5 sets them for you. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are Mirrors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A launcher option, new in 1.83.2 and off by default: a live copy of part of a game window, such as a follower's health or cast bar, that you put where you like. Once placed, clicks pass through a Mirror, and it never presses anything in a game."
    }
   },
   {
@@ -229,7 +237,7 @@
 <h3>Where do I download it?</h3>
 <p>Choose one. Add-on with the optional Windows launcher: <code>ForeverMultibox-v&lt;version&gt;.zip</code> from <a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">GitHub releases</a>. Add-on only: <a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a> or <a href="https://addons.wago.io/addons/forever-multibox">Wago</a>. Both can make a team.</p>
 <h3>Do I need the launcher?</h3>
-<p>No. Since 1.83 the add-on makes a team on its own. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups.</p>
+<p>No. Since 1.83 you can make your team in the game. The launcher is an optional extra for Windows: it opens and arranges your game windows, gives you the Next window key and Window keys, and can keep a saved login and backups.</p>
 <h3>Why does Windows warn about the launcher?</h3>
 <p>It isn't code-signed yet, so SmartScreen or your antivirus may warn about it. Each release lists SHA-256 checksums so you can check the file is the one we published. A matching checksum doesn't prove a file is harmless. Only download it from our GitHub releases page. If you're not comfortable running it, don't.</p>
 <h3>Does it work with my bar add-on?</h3>
@@ -239,15 +247,17 @@
 
 <h2>Playing</h2>
 <h3>Does one key press control all my characters?</h3>
-<p>No. One key press = one action in one window, with no broadcasting. Every key goes to one game window, and that character does one thing. You switch windows yourself.</p>
+<p>No. A team key works only in the window you're playing. Your keys and clicks are never copied to other windows. You switch windows yourself.</p>
 <h3>What is Strict mode?</h3>
-<p>A switch that turns off every small helper that acts without a key press (hub &gt; Settings, or <code>/fmb strict on</code>); the launcher has its own. It is on for a new install, and the launcher's setup (or, without the launcher, the leader's <strong>Start here</strong> page in the game) asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot.</p>
+<p>A switch that turns off every small helper that acts without a key press (hub &gt; Settings, or <code>/fmb strict on</code>); the launcher has its own. Both start on for a new install, and the launcher's setup (or, without the launcher, the leader's <strong>Start here</strong> page in the game) asks you to pick Recommended, Hands-on (Strict mode) or Custom; nothing is picked for you. Strict mode stops the add-on's helpers, not the game's own Auto Loot.</p>
 <h3>Will my followers roll on loot or take quests by themselves?</h3>
 <p>No. Loot rolls (Need, Greed or Pass), shared quests and a choice of quest reward always wait for your own click. With Strict mode off, a follower takes or hands in a quest only after you press interact on the quest giver in that window. These helpers do nothing while anyone in your group isn't one of your characters.</p>
 <h3>How do I make a team without the launcher?</h3>
 <p>Group your characters with <code>/invite</code>, press <strong>Make this group my team</strong> in the hub (or <code>/fmb maketeam</code>) in one window of each account, then Reload UI. On your first login a small First-time setup window shows these steps; <code>/fmb guide</code> opens it again.</p>
 <h3>What are Window keys?</h3>
-<p>A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. <strong>Use F6-F10</strong> or <strong>Use F1-F5</strong> sets them in one click. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front.</p>
+<p>A launcher option, new in 1.83.1 and off until you pick keys: one key per window brings that window straight to the front. <strong>Use F6-F10</strong> or <strong>Use F1-F5</strong> sets them for you. F6-F10 are free in WoW by default; with F1-F5, WoW's own F1-F5 targeting stops working in game windows while this is on. Like the Next window key, it only changes which window is in front.</p>
+<h3>What are Mirrors?</h3>
+<p>A launcher option, new in 1.83.2 and off by default: a live copy of part of a game window, such as a follower's health or cast bar, that you put where you like. Once placed, clicks pass through a Mirror, and it never presses anything in a game.</p>
 <h3>Can I get my old bars back?</h3>
 <p>Yes: <code>/fmb bars restore</code> in each character.</p>
 
@@ -266,12 +276,12 @@
 <div class="wrap foot-grid">
   <div class="foot-brand">
     <a class="brand" href="./"><img src="assets/img/crest-192.webp" alt="" width="34" height="34" loading="lazy"><span>Forever Multibox</span></a>
-    <p><strong>Fan-made. Not affiliated with Blizzard Entertainment.</strong> Free.</p>
+    <p><strong>Free · fan-made · not affiliated with Blizzard Entertainment</strong></p>
   </div>
   <nav class="foot-links" aria-label="Downloads and community">
     <div><h3>Get it</h3><a href="https://github.com/WadeOCE/ForeverMultibox-releases/releases/latest">GitHub releases</a><a href="https://www.curseforge.com/wow/addons/forever-multibox">CurseForge</a><a href="https://addons.wago.io/addons/forever-multibox">Wago</a></div>
     <div><h3>Help</h3><a href="https://discord.gg/JSmUMFfzJY">Discord</a><a href="guide.html">How to multibox</a><a href="faq.html">FAQ</a></div>
-    <div><h3>Follow</h3><a href="https://www.youtube.com/@ForeverMultibox">YouTube</a><a href="https://discord.gg/JSmUMFfzJY">Discord</a><!-- INSTAGRAM SLOT --><a href="https://github.com/WadeOCE/ForeverMultibox-releases">GitHub</a></div>
+    <div><h3>Follow</h3><a href="https://www.youtube.com/@ForeverMultibox">YouTube</a><a href="https://discord.gg/JSmUMFfzJY">Discord</a><a href="https://www.instagram.com/forevermultibox/">Instagram</a><a href="https://github.com/WadeOCE/ForeverMultibox-releases">GitHub</a></div>
   </nav>
 </div>
 <div class="wrap fine">
