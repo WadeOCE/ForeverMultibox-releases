@@ -8,7 +8,7 @@ The add-on sets up bars, keys, follow, invites and loot on every character, and 
 
 ## Download
 
-**[Get the latest release](../../releases/latest)** (1.83.1) and download the `ForeverMultibox-v<version>.zip` file under Assets.
+**[Get the latest release](../../releases/latest)** and download the `ForeverMultibox-v<version>.zip` file under Assets.
 
 It has the add-on and the optional Windows launcher in one zip. Only want the add-on? Get it from [CurseForge](https://www.curseforge.com/wow/addons/forever-multibox) or [Wago](https://addons.wago.io/addons/forever-multibox).
 
